@@ -1,12 +1,12 @@
 /* Om mig – kun nye elementer, ingen ændringer af forsiden */
 .about-intro {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 48px;
   align-items: start;
 
   padding-top: clamp(75px, 8vw, 128px);
-  padding-bottom: 110px;
+  padding-bottom: 35px;
 }
 
 .about-intro__label {
@@ -21,10 +21,11 @@
   max-width: 980px;
   margin: 0;
   font-family: var(--font, 'Satoshi', Arial, sans-serif);
-  font-size: clamp(34px, 4vw, 56px);
-  font-weight: 650;
-  letter-spacing: -0.05em;
-  line-height: 1.13;
+  font-size: clamp(30px, 3.5vw, 80px);
+font-weight: 700;
+line-height: 1.02;
+letter-spacing: -0.055em;
+  line-height: 1.08;
   text-align: left;
   text-wrap: balance;
 }
@@ -38,15 +39,15 @@
 
 .about-image {
   width: 100%;
-  max-width: 480px;
-  aspect-ratio: 718 / 913;
+  max-width: 400px;
+  aspect-ratio: 718/913;
   height: auto;
   padding: 0;
   overflow: hidden;
   border-radius: 18px;
 
   background-size: cover;
-  background-position: center;
+  background-position: 50% 120%;
   background-repeat: no-repeat;
 }
 
@@ -84,27 +85,62 @@
 }
 
 .about-story p {
-  max-width: 900px;
+  max-width: none;
   margin: 0 0 22px;
-  font-size: clamp(21px, 2.1vw, 29px);
-  line-height: 1.45;
-  letter-spacing: -0.018em;
-  font-weight: 580;
+  font-size: clamp(18px, 1.5vw, 21px);
+  line-height: 1.6;
+  letter-spacing: -0.015em;
+  font-weight: 500;
 }
 
 .about-story__lead p {
-  font-size: clamp(21px, 2.1vw, 29px);
-  font-weight: 580;
+  font-size: clamp(18px, 1.7vw, 25px);
+font-weight: 500;
+line-height: 1.4;
+letter-spacing: -0.025em;
+}
+
+ .about-story__section { margin-top: 40px; }
+.about-story__section h2 {
+  margin: 0 0 18px;
+  font-size: clamp(26px, 2.6vw, 32px);
+  font-weight: 700;
+  line-height: 1.2;
   letter-spacing: -0.035em;
-  line-height: 1.38;
+}
+.about-story p:last-child { margin-bottom: 0; }
+
+.about-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+  margin-top: 40px;
+  margin-bottom: 80px;
+}
+
+.about-columns .about-story__section {
+  display: block;
+  min-width: 0;
+  margin: 0;
+}
+
+.about-columns h2 {
+  margin: 0 0 18px;
 }
 
 @media (max-width: 750px) {
-  .about-intro { padding-top: 65px; }
-  .about-intro__heading { font-size: clamp(32px, 7vw, 48px); }
-  .about-images { gap: 12px; margin-top: 46px; }
+  .about-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 750px) {
+  .about-intro { padding-top: 65px; grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .about-intro__heading { font-size: clamp(36px, 7vw, 46px); }
+  .about-images { gap: 12px; margin-top: 0; }
   .about-image { padding: 14px; border-radius: 12px; }
-  .about-story { grid-template-columns: 1fr; gap: 20px; margin-top: 65px; margin-bottom: 95px; }
+  .about-story { grid-template-columns: 1fr; gap: 20px; margin-top: 30px; margin-bottom: 0; }
 }
 
 @media (max-width: 520px) {
