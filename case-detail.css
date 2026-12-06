@@ -1,5 +1,14 @@
 /* Fælles styling for alle fire caseundersider. Ændrer ikke forsidens styling. */
 
+/* Fælles vandret afstand i tekstkort på casesiderne. */
+:root {
+  --case-card-padding-inline: 40px;
+}
+
+@media (max-width: 750px) {
+  :root { --case-card-padding-inline: 24px; }
+}
+
 .case-detail-hero {
   padding-top: clamp(70px, 8vw, 115px);
   padding-bottom: 10px;
@@ -65,7 +74,7 @@ max-width: none;
 
 .case-detail-highlight {
   min-width: 0;
-  padding: 30px;
+  padding: 30px var(--case-card-padding-inline);
   background: #E9E4DF;
   border: none;
   border-radius: 18px;
@@ -126,7 +135,7 @@ max-width: none;
 
 .case-detail-media .voices-card {
   border-radius: 18px;
-  padding: clamp(24px, 3vw, 38px);
+  padding: clamp(24px, 3vw, 38px) var(--case-card-padding-inline);
   justify-content: center;
   background: #E9E4DF;
   border: none;
@@ -193,7 +202,7 @@ max-width: none;
 .case-next {
     background: #E9E4DF;
     border-radius: 18px;
-    padding: 38px 42px;
+    padding: 38px var(--case-card-padding-inline);
 
     display: flex;
     flex-direction: row;
@@ -256,7 +265,7 @@ max-width: none;
   .case-detail-hero { padding-top: 70px; padding-bottom: 36px; }
   .case-detail-hero h1 { font-size: clamp(36px, 7vw, 46px); }
   .case-detail-highlights { grid-template-columns: 1fr; gap: 20px; }
-  .case-detail-highlight { padding: 24px; }
+  .case-detail-highlight { padding-block: 24px; }
   .case-detail-highlight__number { margin-bottom: 10px; }
   .case-detail-media { grid-template-columns: 1fr; gap: 20px; padding-bottom: 20px; }
   .case-detail-placeholder { aspect-ratio: 4 / 3; }
@@ -268,7 +277,7 @@ max-width: none;
     .case-next {
         flex-direction: column;
         align-items: flex-start;
-        padding: 30px;
+        padding: 30px var(--case-card-padding-inline);
         gap: 25px;
     }
 
@@ -290,14 +299,21 @@ max-width: none;
 .case-detail-kpi-placement > .case-detail-kpi {
   --kpi-background: #E9E4DF;
   --kpi-gap: 20px;
-  --kpi-padding-inline: clamp(18px, 2.3vw, 30px);
-  --kpi-padding-block: 20px;
+  --kpi-padding-inline: var(--case-card-padding-inline);
+  --kpi-padding-block: 30px;
   container-type: inline-size;
   width: 100%;
   max-width: none;
   margin: 20px 0 0;
   color: #000;
   text-align: left;
+}
+
+@media (max-width: 750px) {
+  .case-detail-story .case-detail-kpi,
+  .case-detail-kpi-placement > .case-detail-kpi {
+    --kpi-padding-block: 24px;
+  }
 }
 
 .case-detail-kpi .sr-only {
@@ -402,7 +418,7 @@ max-width: none;
   color: #000;
   font-family: inherit;
   font-size: 28px;
-  font-weight: 500;
+  font-weight: 650;
   line-height: 1.05;
   letter-spacing: -0.055em;
   white-space: nowrap;
@@ -481,7 +497,7 @@ max-width: none;
   align-items: center;
   justify-content: space-between;
   gap: clamp(16px, 3vw, 40px);
-  padding: 44px 42px;
+  padding: 44px var(--case-card-padding-inline);
   transition: background-color 0.2s ease;
 }
 
@@ -510,11 +526,11 @@ max-width: none;
 }
 
 @media (max-width: 850px) {
-  .case-next.case-next--arrow { padding: 36px 30px; }
+  .case-next.case-next--arrow { padding-block: 36px; }
 }
 
 @media (max-width: 750px) {
-  .case-next.case-next--arrow { padding: 30px 24px; }
+  .case-next.case-next--arrow { padding-block: 30px; }
   .case-next--arrow h2 { font-size: clamp(24px, 5vw, 32px); }
 }
 
