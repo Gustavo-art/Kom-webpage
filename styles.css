@@ -143,7 +143,7 @@ h1 em, h2 em { font-family: var(--serif); font-weight: 400; letter-spacing: -.05
   overflow: hidden;
   border-radius: 30px;
   background: transparent;
-  height: clamp(500px, 40vw, 0px);
+  height: 500px;
   transform: none;
   box-shadow: none;
   clip-path: none;
@@ -159,9 +159,7 @@ h1 em, h2 em { font-family: var(--serif); font-weight: 400; letter-spacing: -.05
 }
 
 .brands-band .site-width {
-    width: min(calc(100% - 112px), var(--site-width));
-   padding-top: 20px;
-padding-bottom: 20px;
+    padding-block: 20px;
 }
 .section-topline { display: flex; justify-content: space-between; align-items: baseline; gap: 25px; }
 .section-topline h2 { margin: 0; }
@@ -186,7 +184,8 @@ overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 50px;
+    min-height: 95px;
+    min-width: 0;
     padding: 30px;
     border-right: none;
 }
@@ -253,17 +252,19 @@ overflow: hidden;
 
 
 
-/* ─── CASEOVERSIGT – 2 X 2 ─── */
+/* ─── CASEOVERSIGT – responsivt grid ─── */
 
 .case-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
   width: 100%;
+  align-items: start;
 }
 
 .case-item {
   display: block;
+  min-width: 0;
   padding: 30px;
   border: none;
   border-radius: 18px;
@@ -271,72 +272,18 @@ overflow: hidden;
   background: #E9E4DF;
 }
 
-/* Lidt mere plads til teksten i højre kolonne */
-.case-item:nth-child(even) {
-  padding-left: 22px;
-}
-
-/* Indhold i hver case */
-.case-content {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  min-height: 240px;
-  min-width: 0;
-}
-
-/* Virksomhedsnavn */
-.case-name {
-  margin: 0 0 20px;
-  font-size: 18px;
-  font-weight: 650;
-}
-
-/* Caseoverskrift */
-.case-title {
-  max-width: 550px;
-  margin: 0;
-  font-size: clamp(28px, 2.7vw, 39px);
-  font-weight: 750;
-  letter-spacing: -0.05em;
-  line-height: 1.1;
-  color: #161918;
-}
-
-/* CTA – samme placering i alle fire felter */
-.case-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 25px;
-  margin-top: auto;
-  padding: 12px 20px;
-  border-radius: 11px;
-  background: #003c2e;
-  color: #fff;
-  font-size: 14px;
-  font-weight: 650;
-}
-
-.case-button span {
-  font-size: 20px;
-  line-height: 1;
-}
-
-
 .case-content {
   display: grid;
-grid-template-columns: minmax(0, 1fr) 220px;
+  grid-template-columns: minmax(0, 1fr) clamp(220px, 42%, 300px);
   grid-template-rows: auto 1fr auto;
   grid-template-areas:
     "name photo"
     "title photo"
     "button photo";
   gap: 14px 25px;
-  min-height: 260px;
   min-width: 0;
   align-items: start;
 }
-
 
 .case-name {
   grid-area: name;
@@ -347,19 +294,24 @@ grid-template-columns: minmax(0, 1fr) 220px;
 
 .case-title {
   grid-area: title;
+  min-width: 0;
+  max-width: 550px;
   margin: 0;
   font-size: clamp(25px, 2.2vw, 34px);
   font-weight: 750;
   letter-spacing: -0.05em;
   line-height: 1.1;
+  color: #161918;
+  overflow-wrap: break-word;
 }
-
 
 .case-photo {
   display: block;
   grid-area: photo;
-  width: 220px;
-  height: 240px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  min-width: 0;
   min-height: 0;
   margin: 0;
   border-radius: 12px;
@@ -367,7 +319,7 @@ grid-template-columns: minmax(0, 1fr) 220px;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  align-self: center;
+  align-self: start;
 }
 
 .case-photo--contribe {
@@ -422,23 +374,30 @@ line-height: 1.2;
 }
 
 
-/* Mindre skærme */
-@media (max-width: 850px) {
-  .case-item {
-    grid-template-columns: 1fr;
-    gap: 25px;
+/* Tablet: ét kort pr. række, stadig med billede ved siden af teksten. */
+@media (max-width: 1279px) {
+  .case-list {
+    grid-template-columns: minmax(0, 1fr);
   }
-
-  .case-photo {
-    height: 260px;
+  .case-content {
+    grid-template-columns: minmax(0, 1fr) clamp(220px, 40%, 300px);
   }
+}
 
-  .case-title {
-    font-size: 34px;
+/* Mobil: kvadratisk billede øverst, derefter tekst og CTA. */
+@media (max-width: 650px) {
+  .case-content {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas:
+      "photo"
+      "name"
+      "title"
+      "button";
+    gap: 14px;
   }
-
-  .case-button {
-    margin-top: 10px;
+  .case-content > .case-button {
+    margin-top: 6px;
   }
 }
 
@@ -450,12 +409,12 @@ line-height: 1.2;
 
 .voices-section {
   background: #f7f6f2;
-  padding: 75px 0 0px;
+  padding: 75px 0 0;
 }
 
 /* Overskrift */
 .voices-heading {
-  margin: 0 0 42px;
+  margin: 0 0 35px;
   line-height: 1.02;
   font-size: clamp(45px, 5vw, 72px);
   font-weight: 750;
@@ -802,6 +761,15 @@ line-height: 1.2;
     font-size: clamp(30px, 3.5vw, 80px);
 }
 
+.expertise-intro {
+  position: relative;
+}
+
+.expertise-intro .process-heading {
+  position: relative;
+  width: fit-content;
+}
+
 @media (max-width: 1150px) {
   .site-width { width: min(calc(100% - 70px), var(--site-width)); }
   .hero { grid-template-columns: 1.15fr .85fr; gap: 38px; }
@@ -862,7 +830,7 @@ line-height: 1.2;
   .portrait-frame { aspect-ratio: .98; }
   .section-topline { flex-direction: column; gap: 9px; }
   .brands-list { grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 0; margin-top: 0; }
-  .brands-list span { border: 0; border-bottom: 1px solid var(--line); min-height: 61px; font-size: 13px; }
+  .brands-list span { border: 0; border-bottom: 1px solid var(--line); min-height: 96px; font-size: 13px; }
   .brands-list span:nth-child(odd) { border-right: 1px solid var(--line); }
   .brands-list span:last-child { border-bottom: 0; }
   .numbers { padding-block: 65px; grid-template-columns: repeat(2,1fr); gap: 25px; }
@@ -919,3 +887,6 @@ line-height: 1.2;
     }
 }
 
+
+/* Ankerlink til anbefalinger */
+#testimonials { scroll-margin-top: 110px; }
