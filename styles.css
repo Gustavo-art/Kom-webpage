@@ -951,8 +951,9 @@ line-height: 1.2;
     align-items: stretch;
     gap: 4px;
     padding: 20px 30px;
-    background: var(--cream);
-    border: 1px solid var(--line);
+    background: #000000;
+    color: #ffffff;
+    border: 0;
     border-radius: 18px;
     box-shadow: 0 8px 24px #0000000a;
     font-size: clamp(30px, 8vw, 40px);
@@ -960,7 +961,14 @@ line-height: 1.2;
   }
   .main-nav.is-open,
   .menu-toggle[aria-expanded="true"] + .main-nav { display: flex; }
-  .main-nav a { padding: 9px 0 !important; overflow-wrap: anywhere; }
+  .main-nav a {
+    padding: 9px 0 !important;
+    color: #ffffff;
+    overflow-wrap: anywhere;
+  }
+  .main-nav a:not(:last-child) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  }
   .main-nav a.nav-contact { text-align: center; }
   /* Ingen animeret understregning på touch-layout; fokusmarkering bevares. */
   .main-nav a:not(.nav-contact)::after { display: none; transition: none; }
