@@ -540,3 +540,33 @@ max-width: none;
   .case-next--arrow:hover .case-next__arrow,
   .case-next--arrow:focus-visible .case-next__arrow { transform: none; }
 }
+
+
+/* Mobil og tablet: brug hele sidens indholdsbredde i introduktionen. */
+@media (max-width: 850px) {
+  .case-detail-intro,
+  .case-detail-story__text {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+}
+
+/* KPI'er i én kolonne: kampagneoverskriften er størst, alle måltal er lige store. */
+@container (max-width: 650px) {
+  .case-detail-kpi .case-detail-kpi__meta-text {
+    font-size: clamp(28px, 7.6cqi, 32px);
+    line-height: 1.18;
+  }
+  .case-detail-kpi .case-detail-kpi__value,
+  .case-detail-kpi .case-detail-kpi__item--primary .case-detail-kpi__value {
+    font-size: clamp(24px, 6.6cqi, 26px);
+  }
+  .case-detail-kpi .case-detail-kpi__label {
+    font-size: clamp(18px, 4.8cqi, 20px);
+  }
+  .case-detail-kpi .case-detail-kpi__primary-content,
+  .case-detail-kpi .case-detail-kpi__item--secondary {
+    gap: 8px;
+  }
+}

@@ -951,8 +951,8 @@ line-height: 1.2;
     align-items: stretch;
     gap: 4px;
     padding: 20px 30px;
-    background: #000000;
-    color: #ffffff;
+    background: var(--cream);
+    color: #000000;
     border: 0;
     border-radius: 18px;
     box-shadow: 0 8px 24px #0000000a;
@@ -963,11 +963,11 @@ line-height: 1.2;
   .menu-toggle[aria-expanded="true"] + .main-nav { display: flex; }
   .main-nav a {
     padding: 9px 0 !important;
-    color: #ffffff;
+    color: #000000;
     overflow-wrap: anywhere;
   }
   .main-nav a:not(:last-child) {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    border-bottom: 1px solid #000000;
   }
   .main-nav a.nav-contact { text-align: center; }
   /* Ingen animeret understregning på touch-layout; fokusmarkering bevares. */
@@ -1000,7 +1000,7 @@ line-height: 1.2;
   .home-page .hero-copy { min-width: 0; }
   .home-page .hero .eyebrow:empty { display: none; }
   .home-page .hero h1 {
-    font-size: clamp(31px, 8.4vw, 56px);
+    font-size: clamp(35px, 10.5vw, 64px);
     line-height: 1.09;
     letter-spacing: -.055em;
     overflow-wrap: break-word;
