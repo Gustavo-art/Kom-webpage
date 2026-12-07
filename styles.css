@@ -498,17 +498,20 @@ line-height: 1.2;
   color: #514c48;
 }
 
-/* Kort på mindre skærme */
+/* Kort på mindre skærme: nulstil både kolonne og række fra desktop. */
 @media (max-width: 850px) {
   .voices-grid {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-auto-rows: auto;
   }
 
-  .voices-card,
-  .voices-card--large {
+  .voices-grid > .voices-card,
+  .voices-grid > :nth-child(1),
+  .voices-grid > :nth-child(2) {
+    grid-column: 1 / -1;
     grid-row: auto;
-    min-height: 300px;
+    min-height: 0;
     padding: 30px;
   }
 }
@@ -890,3 +893,236 @@ line-height: 1.2;
 
 /* Ankerlink til anbefalinger */
 #testimonials { scroll-margin-top: 110px; }
+
+
+/* ─── Responsiv finpudsning ──────────────────────────────────────────── */
+/* Fælles mobilnavigation på tværs af sider. Bevarer de eksisterende JS-hooks. */
+@media (max-width: 850px) {
+  .header-inner {
+    height: 72px;
+    padding-top: 0;
+    gap: 12px;
+  }
+  .brand { min-width: 0; gap: 0; }
+  .brand-name {
+    padding-left: 0;
+    font-size: clamp(19px, 5.1vw, 23px);
+    line-height: 1.2;
+    font-weight: 500;
+    white-space: normal;
+  }
+  .menu-toggle {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    gap: 0;
+  }
+  .menu-toggle span {
+    grid-area: 1 / 1;
+    display: block;
+    width: 26px;
+    height: 2.25px;
+    border-radius: 1px;
+    background: currentColor;
+    transition: transform .2s ease;
+  }
+  .menu-toggle span:nth-child(2) { transform: rotate(90deg); }
+  .menu-toggle[aria-expanded="true"] span:first-child { transform: rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] span:nth-child(2) { transform: rotate(135deg); }
+  /* Kompakt dropdown: følger menuens indhold, ikke hele skærmbredden. */
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: auto;
+    right: max(22px, calc((100% - var(--site-width)) / 2));
+    width: max-content;
+    max-width: calc(100% - 44px);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 20px 30px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 8px 24px #0000000a;
+    font-size: clamp(30px, 8vw, 40px);
+    line-height: 1.2;
+  }
+  .main-nav.is-open,
+  .menu-toggle[aria-expanded="true"] + .main-nav { display: flex; }
+  .main-nav a { padding: 9px 0 !important; overflow-wrap: anywhere; }
+  .main-nav a.nav-contact { text-align: center; }
+  /* Ingen animeret understregning på touch-layout; fokusmarkering bevares. */
+  .main-nav a:not(.nav-contact)::after { display: none; transition: none; }
+}
+@media (max-width: 600px) {
+  .main-nav {
+    right: 18px;
+    max-width: calc(100% - 36px);
+  }
+}
+
+/* Forsiden: samme flugtlinjer og en fælles rytme mellem sektionerne. */
+@media (max-width: 850px) {
+  .home-page {
+    --home-section-gap: clamp(48px, 11vw, 72px);
+    --home-heading-gap: 22px;
+    --hero-content-gap: clamp(40px, 9.5vw, 54px);
+    --home-card-gap: 20px;
+    --home-body-size: clamp(19px, 4.7vw, 25px);
+    --home-card-padding: clamp(24px, 5.6vw, 30px);
+    --home-section-heading: clamp(30px, 5.4vw, 43px);
+  }
+  .home-page .hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: clamp(40px, 10vw, 60px) 0;
+    /* Optisk centrering af CTA: flyt 4 px fra afstanden over til under. */
+    gap: calc(var(--hero-content-gap) + 4px);
+  }
+  .home-page .hero-copy { min-width: 0; }
+  .home-page .hero .eyebrow:empty { display: none; }
+  .home-page .hero h1 {
+    font-size: clamp(31px, 8.4vw, 56px);
+    line-height: 1.09;
+    letter-spacing: -.055em;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
+  .home-page .hero-intro {
+    font-size: clamp(21px, 5vw, 26px);
+    line-height: 1.5;
+    font-weight: 600;
+    /* Optisk korrektion: match den synlige luft over CTA'en. */
+    margin: calc(var(--hero-content-gap) - 4px) 0 calc(var(--hero-content-gap) - 4px);
+  }
+  .home-page .hero-actions {
+    width: 100%;
+  }
+  .home-page .hero-actions .button {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    font-size: 20px;
+    padding: 22px 22px;
+    gap: 18px;
+    max-width: 100%;
+    white-space: normal;
+  }
+  .home-page .hero-portrait-wrap {
+    width: min(100%, 520px);
+    justify-self: start;
+  }
+  .home-page .portrait-frame {
+    height: auto;
+    aspect-ratio: 1 / 1;
+    border-radius: 18px;
+  }
+  .home-page .expertise-section { padding: var(--home-section-gap) 0 0; }
+  .home-page .expertise-intro { margin: 0; }
+  .home-page .expertise-intro .expertise-lead {
+    width: 100%;
+    max-width: 65ch;
+    font-size: var(--home-body-size);
+    font-weight: 600;
+    line-height: 1.48;
+  }
+  .home-page .expertise-intro .process-heading { width: auto; }
+  .home-page .expertise-intro h2,
+  .home-page .work-heading-row h2,
+  .home-page .voices-heading,
+  .home-page .contact-cta-layout .contact-copy h2 {
+    font-size: var(--home-section-heading);
+    line-height: 1.1;
+    letter-spacing: -.05em;
+    overflow-wrap: break-word;
+  }
+  .home-page .expertise-intro h2 { margin: 0 0 var(--home-heading-gap); }
+  .home-page .work-section { padding: var(--home-section-gap) 0 0; }
+  .home-page .work-heading-row { padding: 0; margin: 0 0 var(--home-heading-gap); }
+  .home-page .expertise-skills { padding-top: 0; margin: 0 0 24px; }
+  .home-page .expertise-tags { gap: 8px; }
+  .home-page .expertise-tags span { padding: 8px 12px; font-size: 14px; }
+  .home-page .case-item { padding: var(--home-card-padding); }
+  .home-page .case-title { font-size: clamp(25px, 4.8vw, 32px); }
+  .home-page .case-name { font-size: 17px; }
+  .home-page .voices-section { padding: var(--home-section-gap) 0 0; }
+  .home-page .voices-heading { margin: 0 0 var(--home-heading-gap); }
+  .home-page .voices-grid { gap: var(--home-card-gap); }
+  .home-page .voices-grid > .voices-card { padding: var(--home-card-padding); }
+  .home-page .voices-card blockquote,
+  .home-page .voices-placeholder {
+    font-size: clamp(20px, 4.8vw, 25px);
+    line-height: 1.4;
+    overflow-wrap: break-word;
+  }
+  .home-page .voices-card figcaption,
+  .home-page .voices-caption { margin-top: 24px; line-height: 1.45; }
+  .home-page .brands-band .site-width { padding-block: clamp(22px, 5vw, 26px); }
+  .home-page .brands-list {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    border: 0;
+    padding: 8px clamp(12px, 4vw, 24px);
+  }
+  .home-page .brands-list span {
+    min-height: 76px;
+    padding: 18px 14px;
+    border: 0;
+  }
+  .home-page .brands-list img { height: 32px; max-width: 100%; }
+  .home-page .brands-list span::after { display: none; }
+  .home-page .contact-section { padding-top: 40px; scroll-margin-top: 72px; }
+  .home-page .contact-cta-layout { gap: 28px; padding-bottom: 30px; }
+  .home-page .contact-cta-links { gap: 18px; }
+  .home-page .contact-cta-links a {
+    font-size: clamp(19px, 4.5vw, 25px);
+    gap: 12px;
+    padding-bottom: 16px;
+  }
+  .home-page .contact-cta-links a:last-child { padding-bottom: 0; }
+  .home-page .site-footer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    min-height: 0;
+    padding-block: 24px;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+  }
+  .home-page .copyright { margin: 6px 0 0; width: auto; font-size: 13px; }
+  .home-page #arbejde,
+  .home-page #testimonials { scroll-margin-top: 84px; }
+}
+
+@media (max-width: 700px) {
+  .home-page .case-content {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas: "photo" "name" "title" "button";
+    gap: 14px;
+  }
+  /* Optisk lige meget luft over og under virksomhedsnavnet. */
+  .home-page .case-content > .case-name { margin-top: 4px; }
+  .home-page .case-content > .case-button { margin-top: 6px; }
+  /* Fem logoer: tre i øverste række, to lige brede i nederste. */
+  .home-page .brands-list { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .home-page .brands-list > span {
+    grid-column: span 2;
+    min-height: 64px;
+    padding: 12px 10px;
+  }
+  .home-page .brands-list > span:nth-child(n+4) { grid-column: span 3; }
+}
+@media (max-width: 600px) {
+  .home-page .hero-portrait-wrap { width: 100%; }
+  .home-page .expertise-intro .process-heading br { display: none; }
+}
