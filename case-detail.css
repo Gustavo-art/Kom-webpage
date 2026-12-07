@@ -555,7 +555,7 @@ max-width: none;
 /* KPI'er i én kolonne: kampagneoverskriften er størst, alle måltal er lige store. */
 @container (max-width: 650px) {
   .case-detail-kpi .case-detail-kpi__meta-text {
-    font-size: clamp(28px, 7.6cqi, 32px);
+    font-size: clamp(28px, 7vw, 32px);
     line-height: 1.18;
   }
   .case-detail-kpi .case-detail-kpi__value,
@@ -568,5 +568,12 @@ max-width: none;
   .case-detail-kpi .case-detail-kpi__primary-content,
   .case-detail-kpi .case-detail-kpi__item--secondary {
     gap: 8px;
+  }
+}
+
+/* Mobil: CTA-overskrift matcher kampagneoverskriftens størrelse. */
+@media (max-width: 694px) {
+  .case-next--arrow h2 {
+    font-size: clamp(28px, 7vw, 32px);
   }
 }
