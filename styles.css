@@ -1134,3 +1134,121 @@ line-height: 1.2;
   .home-page .hero-portrait-wrap { width: 100%; }
   .home-page .expertise-intro .process-heading br { display: none; }
 }
+
+
+/* Forside: centreret hero og portræt ved Campaign-introduktionen. */
+.home-page .hero {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  text-align: center;
+  padding-block: clamp(60px, 7vw, 100px) 65px;
+  gap: 0;
+}
+.home-page .hero-copy {
+  width: 100%;
+  min-width: 0;
+  max-width: 1100px;
+}
+.home-page .hero .eyebrow:empty { display: none; }
+.home-page .hero h1 {
+  max-width: 1000px;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+.home-page .hero-intro {
+  max-width: 820px;
+  margin-inline: auto;
+  text-wrap: pretty;
+}
+.home-page .hero-actions { justify-content: center; }
+
+/* Teksten bestemmer højden på billedet, så over- og underkant flugter. */
+.home-page .expertise-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 28%);
+  gap: clamp(30px, 4vw, 60px);
+  align-items: stretch;
+}
+.home-page .expertise-copy { min-width: 0; }
+.home-page .expertise-intro .process-heading { width: auto; }
+.home-page .expertise-intro .expertise-lead { width: 100%; }
+.home-page .expertise-intro .hero-portrait-wrap {
+  width: 100%;
+  min-height: 0;
+  justify-self: stretch;
+  align-self: stretch;
+}
+.home-page .expertise-intro .portrait-frame {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* På mobil står Campaign-teksten og portrættet under hinanden. */
+@media (max-width: 850px) {
+  .home-page .hero {
+    padding-block: clamp(40px, 10vw, 60px) 0;
+  }
+  .home-page .hero-actions .button {
+    width: auto;
+    justify-content: center;
+  }
+  .home-page .expertise-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 36px);
+  }
+  .home-page .expertise-intro .hero-portrait-wrap {
+    width: min(100%, 520px);
+    justify-self: start;
+  }
+  .home-page .expertise-intro .portrait-frame {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  
+}
+
+.home-page .hero {
+  position: relative;
+}
+
+.hero-heading-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+  margin-inline: auto;
+}
+
+.hero-image {
+  position: absolute;
+  left: calc(50% + 350px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 220px;
+  max-width: none;
+}
+
+.hero-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Mindre skærme */
+@media (max-width: 1449px) {
+  .hero-image {
+    position: static;
+    transform: none;
+    width: 150px;
+    max-width: 100%;
+    margin: 20px auto 0;
+  }
+}

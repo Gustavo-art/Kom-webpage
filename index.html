@@ -39,9 +39,15 @@
       <section class="hero site-width" aria-labelledby="hero-heading">
         <div class="hero-copy">
           <div class="eyebrow"></div>
-          <h1 id="hero-heading">
-            God marketing er som drømmekage: Unikt & sprødt på toppen
-          </h1>
+          <div class="hero-heading-wrap">
+            <h1 id="hero-heading">
+              God marketing er som drømmekage: Unikt & sprødt på toppen
+            </h1>
+
+            <div class="hero-image">
+              <img src="assets/hero-image.webp" alt="" />
+            </div>
+          </div>
           <p class="hero-intro">
             Mangler noget ved din kommunikation? Du ved ikke helt hvad? Nogle
             gange er det bunden. Andre gange er det toppen. Jeg tager dig i
@@ -53,38 +59,41 @@
             >
           </div>
         </div>
-        <div class="hero-portrait-wrap">
-          <div class="portrait-frame">
-            <img
-              src="assets/gustav-portrait.jpg"
-              width="1122"
-              height="1402"
-              alt="Sort-hvidt portræt af Gustav mod en blå baggrund"
-              fetchpriority="high"
-            />
-          </div>
-          <span class="portrait-caption"
-            >Hej. Jeg er Gustav <span aria-hidden="true">↗</span></span
-          >
-          <div class="portrait-accent" aria-hidden="true"></div>
-        </div>
       </section>
 
       <section class="expertise-section">
         <div class="site-width">
           <div class="expertise-intro">
-            <h2 class="process-heading">
-              Campaign-, ads- og web-lover <br />med data som guilty pleasure
-            </h2>
+            <div class="expertise-copy">
+              <h2 class="process-heading">
+                Campaign-, ads- og web-lover <br />med data som guilty pleasure
+              </h2>
 
-            <div class="expertise-lead">
-              <p>
-                Jeg styrker relationen til målgruppen med ads, der taler til
-                målgruppens behov og situation. Intiativer udvikler jeg på
-                baggrund af webdata, benchmarks samt opfattelsen af jeres brand
-                og værditilbud. Med afsæt i strategi & planlægning skaber jeg
-                indhold, der bygger kendskab, interesse og konvertering.
-              </p>
+              <div class="expertise-lead">
+                <p>
+                  Jeg styrker relationen til målgruppen med ads, der taler til
+                  målgruppens behov og situation. Intiativer udvikler jeg på
+                  baggrund af webdata, benchmarks samt opfattelsen af jeres
+                  brand og værditilbud. Med afsæt i strategi & planlægning
+                  skaber jeg indhold, der bygger kendskab, interesse og
+                  konvertering.
+                </p>
+              </div>
+            </div>
+            <div class="hero-portrait-wrap">
+              <div class="portrait-frame">
+                <img
+                  src="assets/gustav-portrait.webp"
+                  width="1122"
+                  height="1402"
+                  alt="Sort-hvidt portræt af Gustav mod en blå baggrund"
+                  fetchpriority="high"
+                />
+              </div>
+              <span class="portrait-caption"
+                >Hej. Jeg er Gustav <span aria-hidden="true">↗</span></span
+              >
+              <div class="portrait-accent" aria-hidden="true"></div>
             </div>
           </div>
         </div>
@@ -292,32 +301,42 @@
     <script>
       // Mobilnavigation på forsiden. Bevarer øvrige funktioner i script.js.
       (() => {
-        const toggle = document.querySelector('.menu-toggle');
-        const nav = document.getElementById('main-navigation');
+        const toggle = document.querySelector(".menu-toggle");
+        const nav = document.getElementById("main-navigation");
         if (!toggle || !nav) return;
-        const mobile = window.matchMedia('(max-width: 850px)');
+        const mobile = window.matchMedia("(max-width: 850px)");
         const setOpen = (open) => {
-          toggle.setAttribute('aria-expanded', String(open));
-          toggle.setAttribute('aria-label', open ? 'Luk menu' : 'Åbn menu');
-          nav.classList.toggle('is-open', open);
+          toggle.setAttribute("aria-expanded", String(open));
+          toggle.setAttribute("aria-label", open ? "Luk menu" : "Åbn menu");
+          nav.classList.toggle("is-open", open);
         };
-        window.addEventListener('click', (event) => {
-          if (!mobile.matches) return;
-          if (toggle.contains(event.target)) {
-            // Undgå dobbelt toggle, hvis script.js også har en klikhandler.
-            event.stopImmediatePropagation();
-            setOpen(toggle.getAttribute('aria-expanded') !== 'true');
-          } else if (!nav.contains(event.target) || event.target.closest('a')) {
-            setOpen(false);
-          }
-        }, true);
-        document.addEventListener('keydown', (event) => {
-          if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        window.addEventListener(
+          "click",
+          (event) => {
+            if (!mobile.matches) return;
+            if (toggle.contains(event.target)) {
+              // Undgå dobbelt toggle, hvis script.js også har en klikhandler.
+              event.stopImmediatePropagation();
+              setOpen(toggle.getAttribute("aria-expanded") !== "true");
+            } else if (
+              !nav.contains(event.target) ||
+              event.target.closest("a")
+            ) {
+              setOpen(false);
+            }
+          },
+          true,
+        );
+        document.addEventListener("keydown", (event) => {
+          if (
+            event.key === "Escape" &&
+            toggle.getAttribute("aria-expanded") === "true"
+          ) {
             setOpen(false);
             toggle.focus();
           }
         });
-        mobile.addEventListener('change', () => setOpen(false));
+        mobile.addEventListener("change", () => setOpen(false));
       })();
     </script>
   </body>
