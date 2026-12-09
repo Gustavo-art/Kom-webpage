@@ -46,36 +46,35 @@
       <!-- Caseintroduktion: samme typografiske retning som heroen på forsiden -->
 
       <section
-        class="case-detail-hero site-width"
+        class="case-detail-story site-width case-detail-story--compact"
         aria-labelledby="case-heading"
       >
-        <h1 id="case-heading">
-          Sådan repositionerede <br />
-          jeg Syddjurs Egnsteater
-        </h1>
-        <p class="case-detail-intro"></p>
-      </section>
+        <div class="case-detail-intro-layout">
+          <div class="case-detail-hero">
+            <h1 id="case-heading">
+              Sådan repositionerede <br />
+              jeg Syddjurs Egnsteater
+            </h1>
+          </div>
 
-      <!-- Fortælling og nøglepunkter: alt ligger før billed- og videogalleriet. -->
-      <section
-        class="case-detail-story site-width case-detail-story--compact"
-        aria-labelledby="case-story-heading"
-      >
-        <div class="case-detail-story__text">
-          <h2 id="case-story-heading">
-            Hvad gør man med sin kommunikation, når ens organisation flytter sig
-            fra A til Z?
-          </h2>
-          <p>
-            Det var udfordringen for Syddjurs Egnsteater. Derfor analyserede jeg
-            deres brand og kommunikation og skabte en ny brandplatform. Alt
-            sammen baseret på data, indsigter og viden. Dette sikrede balance og
-            tæt forbindelse til deres interessenter og målgrupper.
-          </p>
+          <div class="case-detail-story__text">
+            <h2 id="case-story-heading">
+              Hvad gør man med sin kommunikation, når ens organisation flytter
+              sig fra A til Z?
+            </h2>
+            <p>
+              Det var udfordringen for Syddjurs Egnsteater. Derfor analyserede
+              jeg deres brand og kommunikation og skabte en ny brandplatform.
+              Alt sammen baseret på data, indsigter og viden. Dette sikrede
+              balance og tæt forbindelse til deres nuværende interessenter og
+              målgrupper.
+            </p>
+          </div>
         </div>
         <!-- Her kan du fortsætte din egen fortælling i flere <p>-afsnit. -->
 
         <div class="case-detail-highlights" aria-label="Projektet i korte træk">
+          <h2 class="case-detail-process-title">Proces</h2>
           <article class="case-detail-highlight">
             <h3>Ny positionering</h3>
             <p>
@@ -132,8 +131,10 @@
             markedsføring.
           </blockquote>
 
-          <figcaption>Administrativ Leder, Syddjurs Egnsteater</figcaption>
-        </figure>
+          <figcaption>
+  <strong>Administrativ Leder</strong>
+  Syddjurs Egnsteater
+</figcaption>
       </section>
 
       <!-- KPI-banner efter galleri og kundeudtalelse -->
@@ -170,27 +171,13 @@
 
       <section class="case-next-section">
         <div class="site-width">
-          <a
-            href="kamstrup.html"
-            class="case-next case-next--arrow"
-            aria-label="Du får da helt lyst til at se mere... Se næste case: Kamstrup"
-          >
+          <a href="kamstrup.html" class="case-next case-next--panel">
             <h2>Du får da helt lyst til at se mere</h2>
-            <svg
-              class="case-next__arrow"
-              width="26"
-              height="26"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <path d="M6 18 18 6M8 6h10v10" />
-            </svg>
+
+            <span class="case-next__button">
+              <span>Næste case</span>
+              <span class="case-next__button-icon" aria-hidden="true"></span>
+            </span>
           </a>
         </div>
       </section>

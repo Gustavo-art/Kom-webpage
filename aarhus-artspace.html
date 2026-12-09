@@ -4,11 +4,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f7f6f2" />
-    <meta name="description" content="Case: Aarhus Artspace – en samlet kampagneindsats." />
+    <meta
+      name="description"
+      content="Case: Aarhus Artspace – Sådan fik AAA 1000+ nye følgere med en co-created kampagne."
+    />
     <title>Aarhus Artspace — Gustav Høeg Andersen</title>
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="case-detail.css" />
+    <link rel="stylesheet" href="case-gallery.css" />
+    <script src="case-gallery.js" defer></script>
     <script src="script.js" defer></script>
+    <script src="mobile-menu.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Gå til indhold</a>
@@ -38,33 +44,152 @@
 
     <main id="main">
       <!-- Caseintroduktion: samme typografiske retning som heroen på forsiden -->
-      <section class="case-detail-hero site-width" aria-labelledby="case-heading">
-        <h1 id="case-heading">Aarhus Artspace<span class="punctuation">.</span></h1>
-        <p class="case-detail-intro">+1.000 nye følgere. Én samlet kampagneindsats</p>
+
+      <section
+        class="case-detail-story site-width case-detail-story--compact"
+        aria-labelledby="case-heading"
+      >
+        <div class="case-detail-intro-layout">
+          <div class="case-detail-hero">
+            <h1 id="case-heading">
+              Sådan fik AAA 1000+ nye følgere med en co-created kampagne
+            </h1>
+          </div>
+
+          <div class="case-detail-story__text">
+            <h2 id="case-story-heading">
+              Hvordan får man events, kommunikation og samarbejde mellem 8
+              kuratorer og 12 kunstnere til at gå op i en højere enhed?
+            </h2>
+            <p>
+              Casebeskrivelse på vej: Her kommer en introduktion til kampagnens
+              baggrund, co-creation og arbejdet med at tiltrække nye følgere.
+            </p>
+          </div>
+        </div>
+        <!-- Her kan du fortsætte din egen fortælling i flere <p>-afsnit. -->
+
+        <div class="case-detail-highlights" aria-label="Projektet i korte træk">
+          <h2 class="case-detail-process-title">Proces</h2>
+          <article class="case-detail-highlight">
+            <h3>Udfordring</h3>
+            <p>
+              Jeg trådte ind som co-leder projekt og leder af kommunikation. Vi
+              ville løfte samtidskunsten i Aarhus.
+            </p>
+          </article>
+
+          <article class="case-detail-highlight">
+            <h3>Proces</h3>
+            <p>
+              Her kommer en beskrivelse af den fælles kreative proces og
+              udviklingen af kampagnen.
+            </p>
+          </article>
+
+          <article class="case-detail-highlight">
+            <h3>Resultat</h3>
+            <p>
+              Her kommer en beskrivelse af kampagnens indhold, kanaler og
+              resultater.
+            </p>
+          </article>
+        </div>
       </section>
 
       <!-- Billede og video: pladsholdere, som vi erstatter senere -->
-      <section class="case-detail-media site-width" aria-label="Billeder og video fra projektet">
-        <div class="case-detail-placeholder case-detail-placeholder--image">
-          <span class="case-detail-placeholder__type">BILLEDE</span>
-          <span class="case-detail-placeholder__caption">Plads til projektbillede</span>
-        </div>
-        <div class="case-detail-placeholder case-detail-placeholder--video">
-          <span class="case-detail-placeholder__type">VIDEO / SHOWREEL</span>
-          <span class="case-detail-placeholder__play" aria-hidden="true">▶</span>
-          <span class="case-detail-placeholder__caption">Plads til kampagnens showreel</span>
+      <section
+        class="case-detail-media site-width"
+        aria-label="Billeder og video fra projektet"
+      >
+        <!-- Erstat src og alt med projektets billede 1. -->
+        <img
+          class="case-detail-image"
+          src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22900%22%20viewBox%3D%220%200%201200%20900%22%3E%3Crect%20width%3D%221200%22%20height%3D%22900%22%20fill%3D%22%23E9E4DF%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%238A8781%22%20stroke-width%3D%222%22%3E%3Crect%20x%3D%22570%22%20y%3D%22360%22%20width%3D%2260%22%20height%3D%2248%22%20rx%3D%224%22%2F%3E%3Cpath%20d%3D%22M575%20398l15-14%2010%2010%2013-17%2012%2021%22%2F%3E%3Ccircle%20cx%3D%22584%22%20cy%3D%22372%22%20r%3D%224%22%2F%3E%3C%2Fg%3E%3Cg%20font-family%3D%22Arial%2Csans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23454545%22%3E%3Ctext%20x%3D%22600%22%20y%3D%22459%22%20font-size%3D%2225%22%20font-weight%3D%22600%22%3EAarhus%20Artspace%3C%2Ftext%3E%3Ctext%20x%3D%22600%22%20y%3D%22497%22%20font-size%3D%2218%22%3EBillede%2001%20%C2%B7%20Placeholder%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E"
+          alt="Pladsholder for projektbillede 1 fra Aarhus Artspace"
+        />
+        <!-- Erstat src og alt med projektets billede 2. -->
+        <img
+          class="case-detail-image"
+          src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22900%22%20viewBox%3D%220%200%201200%20900%22%3E%3Crect%20width%3D%221200%22%20height%3D%22900%22%20fill%3D%22%23E9E4DF%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%238A8781%22%20stroke-width%3D%222%22%3E%3Crect%20x%3D%22570%22%20y%3D%22360%22%20width%3D%2260%22%20height%3D%2248%22%20rx%3D%224%22%2F%3E%3Cpath%20d%3D%22M575%20398l15-14%2010%2010%2013-17%2012%2021%22%2F%3E%3Ccircle%20cx%3D%22584%22%20cy%3D%22372%22%20r%3D%224%22%2F%3E%3C%2Fg%3E%3Cg%20font-family%3D%22Arial%2Csans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23454545%22%3E%3Ctext%20x%3D%22600%22%20y%3D%22459%22%20font-size%3D%2225%22%20font-weight%3D%22600%22%3EAarhus%20Artspace%3C%2Ftext%3E%3Ctext%20x%3D%22600%22%20y%3D%22497%22%20font-size%3D%2218%22%3EBillede%2002%20%C2%B7%20Placeholder%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E"
+          alt="Pladsholder for projektbillede 2 fra Aarhus Artspace"
+        />
+        <!-- Erstat src og alt med projektets billede 3. -->
+        <img
+          class="case-detail-image"
+          src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22900%22%20viewBox%3D%220%200%201200%20900%22%3E%3Crect%20width%3D%221200%22%20height%3D%22900%22%20fill%3D%22%23E9E4DF%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%238A8781%22%20stroke-width%3D%222%22%3E%3Crect%20x%3D%22570%22%20y%3D%22360%22%20width%3D%2260%22%20height%3D%2248%22%20rx%3D%224%22%2F%3E%3Cpath%20d%3D%22M575%20398l15-14%2010%2010%2013-17%2012%2021%22%2F%3E%3Ccircle%20cx%3D%22584%22%20cy%3D%22372%22%20r%3D%224%22%2F%3E%3C%2Fg%3E%3Cg%20font-family%3D%22Arial%2Csans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23454545%22%3E%3Ctext%20x%3D%22600%22%20y%3D%22459%22%20font-size%3D%2225%22%20font-weight%3D%22600%22%3EAarhus%20Artspace%3C%2Ftext%3E%3Ctext%20x%3D%22600%22%20y%3D%22497%22%20font-size%3D%2218%22%3EBillede%2003%20%C2%B7%20Placeholder%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E"
+          alt="Pladsholder for projektbillede 3 fra Aarhus Artspace"
+        />
+
+        <!-- Der er endnu ikke tilføjet en kundeudtalelse. -->
+        <figure class="voices-card">
+          <blockquote>
+            [Pladsholder: Her kommer en eventuel udtalelse fra projektet.]
+          </blockquote>
+          <figcaption>
+            <strong>Pladsholder – afsender</strong>
+            Aarhus Artspace
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- KPI-banner efter galleri og kundeudtalelse -->
+      <div class="site-width case-detail-kpi-placement">
+        <section class="case-detail-kpi" aria-labelledby="case-impact-heading">
+          <h2 class="sr-only" id="case-impact-heading">
+            Projektets resultater
+          </h2>
+          <ul class="case-detail-kpi__grid" role="list">
+            <li class="case-detail-kpi__item case-detail-kpi__item--meta">
+              <p class="case-detail-kpi__meta-text">Projektets resultater</p>
+            </li>
+            <li class="case-detail-kpi__item case-detail-kpi__item--primary">
+              <div class="case-detail-kpi__primary-content">
+                <strong class="case-detail-kpi__value">1000+</strong>
+                <span class="case-detail-kpi__label">Nye følgere</span>
+              </div>
+            </li>
+            <li class="case-detail-kpi__item case-detail-kpi__item--secondary">
+              <strong class="case-detail-kpi__value">—</strong>
+              <span class="case-detail-kpi__label">Sekundært resultat</span>
+            </li>
+            <li class="case-detail-kpi__item case-detail-kpi__item--secondary">
+              <strong class="case-detail-kpi__value">—</strong>
+              <span class="case-detail-kpi__label">Sekundært resultat</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="case-next-section">
+        <div class="site-width">
+          <a href="syddjurs-egnsteater.html" class="case-next case-next--panel">
+            <h2>Du får da helt lyst til at se mere</h2>
+
+            <span class="case-next__button">
+              <span>Næste case</span>
+              <span class="case-next__button-icon" aria-hidden="true"></span>
+            </span>
+          </a>
         </div>
       </section>
 
       <!-- Samme kontaktsektion og footer som på forsiden -->
-      <section id="kontakt" class="contact-section" aria-labelledby="contact-heading">
+      <section
+        id="kontakt"
+        class="contact-section"
+        aria-labelledby="contact-heading"
+      >
         <div class="site-width contact-cta-layout">
           <div class="contact-copy">
             <h2 id="contact-heading">Mangler du mig?<br />Bare skriv..</h2>
           </div>
           <div class="contact-cta-links">
-            <a href="https://www.linkedin.com/in/gustav-h%C3%B8eg-andersen"
-               target="_blank" rel="noopener noreferrer">
+            <a
+              href="https://www.linkedin.com/in/gustav-h%C3%B8eg-andersen"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Skriv til mig på LinkedIn <span aria-hidden="true">↗</span>
             </a>
             <a href="mailto:gustavhooeg@gmail.com">
@@ -76,7 +201,9 @@
           <span>Aarhus, Danmark</span>
           <span>gustavhooeg@gmail.com</span>
           <span>+45 29 82 39 02</span>
-          <span class="copyright">© <span class="year">2026</span> Gustav Høeg Andersen</span>
+          <span class="copyright"
+            >© <span class="year">2026</span> Gustav Høeg Andersen</span
+          >
         </footer>
       </section>
     </main>

@@ -4,11 +4,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f7f6f2" />
-    <meta name="description" content="Case: Kamstrup – fra medarbejderdata til strategisk retning." />
+    <meta
+      name="description"
+      content="Case: Kamstrup – Samarbejde og netværk med global effekt."
+    />
     <title>Kamstrup — Gustav Høeg Andersen</title>
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="case-detail.css" />
+    <link rel="stylesheet" href="case-gallery.css" />
+    <script src="case-gallery.js" defer></script>
     <script src="script.js" defer></script>
+    <script src="mobile-menu.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Gå til indhold</a>
@@ -38,33 +44,145 @@
 
     <main id="main">
       <!-- Caseintroduktion: samme typografiske retning som heroen på forsiden -->
-      <section class="case-detail-hero site-width" aria-labelledby="case-heading">
-        <h1 id="case-heading">Kamstrup<span class="punctuation">.</span></h1>
-        <p class="case-detail-intro">Fra medarbejderdata til strategisk retning</p>
+
+      <section
+        class="case-detail-story site-width case-detail-story--compact"
+        aria-labelledby="case-heading"
+      >
+        <div class="case-detail-intro-layout">
+          <div class="case-detail-hero">
+            <h1 id="case-heading">Samarbejde og netværk med global effekt</h1>
+          </div>
+
+          <div class="case-detail-story__text">
+            <h2 id="case-story-heading">
+              Hvordan definerer man kultur og DNA, når en virksomhed vokser
+              globalt?
+            </h2>
+            <p>
+              Det var spørgsmålet i Kamstrups HR-afdeling. Sammen med et internationalt
+              team analyserede jeg Kamstrups organisationsstruktur, værdier og
+              interne kommunikation. På den baggrund skabte jeg en strategi, der
+              styrker netværk og samarbejde på tværs af lande.
+            </p>
+          </div>
+        </div>
+        <!-- Her kan du fortsætte din egen fortælling i flere <p>-afsnit. -->
+
+        <div class="case-detail-highlights" aria-label="Projektet i korte træk">
+          <h2 class="case-detail-process-title">Proces</h2>
+          <article class="case-detail-highlight">
+            <h3>En fusion af kultur</h3>
+            <p>
+              Kamstrup var tidligere kun en historisk dansk virksomhed. I dag er
+              Kamstrup en global markedsleder med store afdelinger i DK, US, ES
+              og SE + salgsorganisationer i hele verden.
+            </p>
+          </article>
+
+          <article class="case-detail-highlight">
+            <h3>Research blev til strategi</h3>
+            <p>
+              Jeg baserede Kamstrups strategi på kvantiativ og kvalitativ data
+              fra spørgeskemaer og interviews.
+            </p>
+          </article>
+
+          <article class="case-detail-highlight">
+            <h3>Slutprodukt</h3>
+            <p>
+              En rapport og præsentation med databaserede anbefalinger, som er
+              skræddersyet til at styrke Kamstrup: Organisatorisk og
+              kommercielt.
+            </p>
+          </article>
+        </div>
       </section>
 
       <!-- Billede og video: pladsholdere, som vi erstatter senere -->
-      <section class="case-detail-media site-width" aria-label="Billeder og video fra projektet">
-        <div class="case-detail-placeholder case-detail-placeholder--image">
-          <span class="case-detail-placeholder__type">BILLEDE</span>
-          <span class="case-detail-placeholder__caption">Plads til projektbillede</span>
-        </div>
-        <div class="case-detail-placeholder case-detail-placeholder--video">
-          <span class="case-detail-placeholder__type">VIDEO</span>
-          <span class="case-detail-placeholder__play" aria-hidden="true">▶</span>
-          <span class="case-detail-placeholder__caption">Plads til projektvideo</span>
+      <section
+        class="case-detail-media case-detail-media--quote-only site-width"
+        aria-label="Billeder og video fra projektet"
+  
+<section class="case-detail-media site-width">
+  <figure class="voices-card">
+    <blockquote>
+      Strong communication skills, patience, and a collaborative
+      mindset made him a great colleague to work with. His
+      professionalism in teamwork, coordination, and interviews,
+      combined with strong analytical skills and a proactive attitude,
+      made him an invaluable part of our team. I can confidently
+      recommend him.
+    </blockquote>
+
+    <figcaption>
+      <strong>Projektkollega</strong>
+      Kamstrup
+    </figcaption>
+  </figure>
+</section>
+
+      <!-- KPI-banner efter galleri og kundeudtalelse -->
+      <div class="site-width case-detail-kpi-placement">
+        <section class="case-detail-kpi" aria-labelledby="case-impact-heading">
+          <h2 class="sr-only" id="case-impact-heading">
+            Projektets resultater
+          </h2>
+          <ul class="case-detail-kpi__grid" role="list">
+            <li class="case-detail-kpi__item case-detail-kpi__item--meta">
+              <p class="case-detail-kpi__meta-text">Resultater fra projektet</p>
+            </li>
+            <li class="case-detail-kpi__item case-detail-kpi__item--primary">
+              <div class="case-detail-kpi__primary-content">
+                <strong class="case-detail-kpi__value"
+                  >1 databaseret rapport</strong
+                >
+                <span class="case-detail-kpi__label"
+                  >med 5 karakteristika, 3 udfordringer og 5 anbefalinger</span
+                >
+              </div>
+            </li>
+            <li class="case-detail-kpi__item case-detail-kpi__item--secondary">
+              <strong class="case-detail-kpi__value">14</strong>
+              <span class="case-detail-kpi__label">Interviews</span>
+            </li>
+            <li class="case-detail-kpi__item case-detail-kpi__item--secondary">
+              <strong class="case-detail-kpi__value">237</strong>
+              <span class="case-detail-kpi__label">Respondenter globalt</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="case-next-section">
+        <div class="site-width">
+          <a href="contribe.html" class="case-next case-next--panel">
+            <h2>Du får da helt lyst til at se mere</h2>
+
+            <span class="case-next__button">
+              <span>Næste case</span>
+              <span class="case-next__button-icon" aria-hidden="true"></span>
+            </span>
+          </a>
         </div>
       </section>
 
       <!-- Samme kontaktsektion og footer som på forsiden -->
-      <section id="kontakt" class="contact-section" aria-labelledby="contact-heading">
+      <section
+        id="kontakt"
+        class="contact-section"
+        aria-labelledby="contact-heading"
+      >
         <div class="site-width contact-cta-layout">
           <div class="contact-copy">
             <h2 id="contact-heading">Mangler du mig?<br />Bare skriv..</h2>
           </div>
           <div class="contact-cta-links">
-            <a href="https://www.linkedin.com/in/gustav-h%C3%B8eg-andersen"
-               target="_blank" rel="noopener noreferrer">
+            <a
+              href="https://www.linkedin.com/in/gustav-h%C3%B8eg-andersen"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Skriv til mig på LinkedIn <span aria-hidden="true">↗</span>
             </a>
             <a href="mailto:gustavhooeg@gmail.com">
@@ -76,7 +194,9 @@
           <span>Aarhus, Danmark</span>
           <span>gustavhooeg@gmail.com</span>
           <span>+45 29 82 39 02</span>
-          <span class="copyright">© <span class="year">2026</span> Gustav Høeg Andersen</span>
+          <span class="copyright"
+            >© <span class="year">2026</span> Gustav Høeg Andersen</span
+          >
         </footer>
       </section>
     </main>
