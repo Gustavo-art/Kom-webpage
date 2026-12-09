@@ -1009,3 +1009,9 @@ grid-template-areas:
   align-self: flex-start;
   text-align: left;
 }
+/* Topjusteret caseintroduktion */
+@media (min-width: 1100px) {
+  .case-detail-intro-layout--top {
+    align-items: start;
+  }
+}
