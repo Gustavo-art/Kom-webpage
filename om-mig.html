@@ -4,120 +4,293 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f7f6f2" />
-    <meta
-      name="description"
-      content="Hvem Gustav Høeg Andersen er, samt hvilke ydelser, han tilbyder"
-    />
-    <title>Om mig</title>
+    <meta name="description" content="Lær Gustav Høeg Andersen at kende. Min tilgang til marketing, strategisk kommunikation, mennesker, organisationer og forretning." />
+    <title>Om Gustav Høeg Andersen | Marketing og kommunikation</title>
     <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="om-mig.css" />
-    <link rel="stylesheet" href="case-detail.css" />
-    <script src="script.js" defer></script>
+    <script src="mobile-menu.js" defer></script>
+    <!-- Lokal styling: gælder kun Om mig-siden. -->
+    <style>
+      .profile-page {
+        --profile-gap: 16px;
+        --profile-pad: 40px;
+        --profile-radius: 18px;
+      }
+      .profile-page .profile-content {
+        display: grid;
+        gap: var(--profile-gap);
+        padding-bottom: var(--profile-gap);
+        color: #171717;
+      }
+      .profile-page .profile-intro {
+        display: grid;
+        grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+        align-items: start;
+        gap: clamp(24px, 3vw, 48px);
+        padding-top: clamp(80px, 8vw, 120px);
+        padding-bottom: clamp(32px, 5vw, 72px);
+      }
+      .profile-page .profile-content h1 {
+        font-size: clamp(48px, 4.5vw, 72px);
+        font-weight: 790;
+        line-height: 1.05;
+        letter-spacing: -.065em;
+        margin: 0;
+      }
+      .profile-page .profile-content h2 {
+        font-size: clamp(28px, 3vw, 44px);
+        font-weight: 750;
+        line-height: 1.12;
+        letter-spacing: -.05em;
+        margin: 0 0 20px;
+      }
+      .profile-page .profile-intro h2 {
+        font-size: clamp(24px, 2vw, 28px);
+        line-height: 1.3;
+        letter-spacing: -.035em;
+      }
+      .profile-page .profile-content h3 {
+        font-size: clamp(22px, 1.8vw, 26px);
+        font-weight: 750;
+        line-height: 1.15;
+        letter-spacing: -.05em;
+        margin: 0 0 12px;
+      }
+      .profile-page .profile-content p {
+        font-size: 21px;
+        font-weight: 500;
+        line-height: 1.55;
+        letter-spacing: -.015em;
+        margin: 0 0 16px;
+      }
+      .profile-page .profile-content p:last-child { margin-bottom: 0; }
+      .profile-page .profile-intro-copy { max-width: 640px; }
+      .profile-page .profile-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--profile-gap);
+      }
+      .profile-page .profile-row > * { min-width: 0; }
+      .profile-page .profile-card {
+        background: #e9e4df;
+        padding: var(--profile-pad);
+        border-radius: var(--profile-radius);
+      }
+      .profile-page .profile-photo {
+        position: relative;
+        margin: 0;
+        min-height: 360px;
+        background: #dce7f0;
+        border-radius: var(--profile-radius);
+        overflow: hidden;
+      }
+      .profile-page .profile-photo img {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 38%;
+      }
+      .profile-page .profile-stance {
+        min-height: 360px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .profile-page .profile-breadth {
+        background: #454545;
+        color: #f7f6f2;
+        padding: 48px var(--profile-pad);
+      }
+      .profile-page .profile-breadth > p { max-width: 900px; }
+      .profile-page .profile-pillars {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(24px, 3vw, 40px);
+        margin-top: 40px;
+      }
+      .profile-page .profile-pillar {
+        min-width: 0;
+        border-top: 1px solid rgba(255,255,255,.35);
+        padding-top: 20px;
+      }
+      .profile-page .profile-pillar p { font-size: 18px; }
+      .profile-page .profile-short-card { min-height: 260px; }
+      .profile-page .profile-note {
+        font-size: 16px !important;
+        color: #454545;
+      }
+      .profile-page .profile-cta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        min-height: 260px;
+        background: #dce7f0;
+        padding: var(--profile-pad);
+        border-radius: var(--profile-radius);
+      }
+      .profile-page .profile-cta h2 { margin: 0; }
+      .profile-page .profile-cta-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 24px;
+        flex-shrink: 0;
+        background: #f7f6f2;
+        padding: 16px 22px;
+        border-radius: 10px;
+        font-size: 17px;
+        font-weight: 650;
+        transition: background .2s ease, color .2s ease;
+      }
+      .profile-page .profile-cta:hover .profile-cta-label {
+        background: #171717;
+        color: #fff;
+      }
+      .profile-page .profile-cta:focus-visible {
+        outline: 2px solid #171717;
+        outline-offset: 4px;
+      }
+      @media (max-width: 1099px) {
+        .profile-page .profile-intro { grid-template-columns: 1fr; gap: 24px; }
+        .profile-page .profile-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 750px) {
+        .profile-page { --profile-pad: 24px; }
+        .profile-page .profile-intro { padding-top: 56px; padding-bottom: 24px; }
+        .profile-page .profile-content h1 { font-size: clamp(36px, 7vw, 46px); }
+        .profile-page .profile-content p { font-size: 18px; }
+        .profile-page .profile-row,
+        .profile-page .profile-pillars { grid-template-columns: 1fr; }
+        .profile-page .profile-photo { min-height: 0; aspect-ratio: 4 / 3; }
+        .profile-page .profile-stance,
+        .profile-page .profile-short-card { min-height: 0; }
+        .profile-page .profile-breadth { padding: 32px var(--profile-pad); }
+        .profile-page .profile-pillars { margin-top: 28px; gap: 24px; }
+        .profile-page .profile-cta {
+          flex-direction: column;
+          align-items: flex-start;
+          justify-content: center;
+          min-height: 180px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .profile-page .profile-cta-label { transition: none; }
+      }
+    </style>
   </head>
-  <body>
+  <body class="profile-page">
     <a class="skip-link" href="#main">Gå til indhold</a>
+
+    <!-- Samme header som på forsiden -->
     <header class="site-header">
       <div class="site-width header-inner">
-        <a aria-label="Gå til forsiden" class="brand" href="index.html"
-          ><span class="brand-name">Gustav Høeg Andersen</span></a
-        >
+        <a href="index.html" class="brand" aria-label="Gå til forsiden">
+          <span class="brand-name">Gustav Høeg Andersen</span>
+        </a>
         <button
-          aria-controls="main-navigation"
-          aria-expanded="false"
-          aria-label="Åbn menu"
           class="menu-toggle"
           type="button"
+          aria-expanded="false"
+          aria-controls="main-navigation"
+          aria-label="Åbn menu"
         >
-          <span></span><span></span>
+          <span aria-hidden="true"></span><span aria-hidden="true"></span>
         </button>
-        <nav aria-label="Hovednavigation" class="main-nav" id="main-navigation">
+        <nav id="main-navigation" class="main-nav" aria-label="Hovednavigation">
           <a href="index.html#arbejde">Cases</a>
-          <a aria-current="page" href="om-mig.html">Om</a>
+          <a href="om-mig.html" aria-current="page">Om</a>
           <a href="#kontakt">Kontakt</a>
         </nav>
       </div>
     </header>
+
     <main id="main">
-      <!-- Om mig: stor, venstrestillet intro og to billedpladsholdere -->
-
-      <section class="about-intro site-width" aria-labelledby="about-heading">
-        <!-- Venstre side: overskrift og tekst -->
-        <div class="about-intro__copy">
-          <h1 id="about-heading" class="about-intro__heading">
-            Alt du skal vide om mig
-          </h1>
-
-          <div class="about-story">
-            <div class="about-story__lead">
-              <p>
-                Du skal vælge mig, hvis du vil have: <br />
-                • Succesfulde kampagner <br />
-                • Bedre ROI, ROAS & ER <br />
-                • Værdi fra day one. <br />
-                <br />
-                Ganske enkelt. Så er jeg noget for dig.
-                <br />
-              </p>
-            </div>
+      <div class="profile-content site-width">
+        <!-- 01. Introduktion – tekstudkast, tilpas med din egen stemme. -->
+        <section class="profile-intro" aria-labelledby="profile-heading">
+          <h1 id="profile-heading">Der er mere i mig end marketing.</h1>
+          <div class="profile-intro-copy">
+            <h2>Jeg er Gustav Høeg Andersen.</h2>
+            <p>
+              Jeg arbejder med marketing og kommunikation i krydsfeltet mellem
+              mennesker, markeder og organisationer. Det interesserer mig,
+              hvordan vi kan omsætte viden om målgrupper og forretning til
+              kommunikation, der giver mening for dem, den skal nå.
+            </p>
           </div>
-        </div>
-
-        <!-- Højre side: stort billede -->
-        <div class="about-images">
-          <div
-            class="about-image"
-            role="img"
-            aria-label="Portræt af Gustav"
-            style="
-              background-image: url(&quot;assets/gustav-portrait-2.jpg&quot;);
-            "
-          ></div>
-        </div>
-      </section>
-
-      <div class="about-columns about-story site-width">
-        <section class="about-story__section">
-          <h2>Uddannelse & Kurser</h2>
-          <p>
-            Cand.mag i Æstetik og Kultur, Aarhus Universitet 2023
-            <br />Brand Building, The Kitchen (iværksætterhus), Aarhus
-            Universitet 2021<br />
-            Projektledelse, Aarhus Erhvervsakademi 2023<br />
-            Mikroøkonomi, online kursus, University of Pennsylvania 2025<br />
-            Marketing Foundation, online kursus, University of Pennsylvania
-            2026<br />
-            Digital Koordinator, KPI Communications 2026
-          </p>
         </section>
 
-        <section class="about-story__section">
-          <h2>Q&A</h2>
-          <p class="about-courses">
-            Hvor kommer du fra? <br />
-            Oprindeligt fra Sydsjælland. Bosat i Aarhus siden 2017. <br />
-            Hvad laver du så ellers?<br />
-            Jeg træner om morgenen. Om aftenen spiller jeg jazzguitar. Så er jeg
-            vild med hikes i naturen. Og om sommeren finder du mig under solen
-            på festivaler.
-          </p>
+        <!-- 02. Portræt og fagligt ståsted. Samme portræt som på forsiden. -->
+        <section class="profile-row" aria-labelledby="profile-stance-heading">
+          <figure class="profile-photo">
+            <img src="assets/gustav-portrait.webp"
+              width="1122" height="1402"
+              alt="Portræt af Gustav Høeg Andersen" decoding="async" />
+          </figure>
+          <div class="profile-card profile-stance">
+            <h2 id="profile-stance-heading">Kommunikation eksisterer ikke i et vakuum.</h2>
+            <p>
+              For mig begynder god kommunikation med forståelse. Hvem taler vi
+              til, hvad kendetegner organisationen, og hvilken værdi skaber den?
+              Analysen giver retning til strategien, mens kreativitet og medier
+              gør det muligt at omsætte den til noget konkret.
+            </p>
+          </div>
         </section>
+
+        <!-- 03. Den faglige bredde bag din kerneprofil. -->
+        <section class="profile-card profile-breadth" aria-labelledby="profile-breadth-heading">
+          <h2 id="profile-breadth-heading">Min faglighed går på tværs.</h2>
+          <p>Fire perspektiver på de sammenhænge, jeg gerne vil forstå, når jeg arbejder med marketing og kommunikation.</p>
+          <div class="profile-pillars">
+            <article class="profile-pillar">
+              <h3>Mennesker og adfærd</h3>
+              <p>Målgrupper, motivation, relationer og rekruttering.</p>
+            </article>
+            <article class="profile-pillar">
+              <h3>Forretning og marked</h3>
+              <p>Værditilbud, konkurrence, positionering og strategiske valg.</p>
+            </article>
+            <article class="profile-pillar">
+              <h3>Kultur og organisation</h3>
+              <p>Identitet, organisationskultur og den kontekst, kommunikation indgår i.</p>
+            </article>
+            <article class="profile-pillar">
+              <h3>Medier og teknologi</h3>
+              <p>Kreativ formidling, digitale kanaler, data og løbende optimering.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- 04–05. Tilpas med dine konkrete oplysninger. Ingen opdigtede erfaringer. -->
+        <div class="profile-row">
+          <section class="profile-card profile-short-card" aria-labelledby="profile-background-heading">
+            <h2 id="profile-background-heading">Hvordan jeg er endt her.</h2>
+            <p>Mine projekter spænder fra internationalt samarbejde hos Kamstrup til kommunikationsstrategi i Contribe og kommunikation i kulturbranchen.</p>
+            <p class="profile-note">[Tilføj din uddannelse, relevante erfaringer og det, der har formet din faglighed.]</p>
+            <!-- Tilføj først et CV-link, når den faktiske PDF er lagt i projektet. -->
+          </section>
+          <section class="profile-card profile-short-card" aria-labelledby="profile-person-heading">
+            <h2 id="profile-person-heading">Mennesket bag.</h2>
+            <p class="profile-note">[Fortæl lidt om dine interesser, din personlighed og hvad der giver dig energi uden for arbejdet.]</p>
+            <!-- Du kan evt. tilføje et personligt billede her senere. -->
+          </section>
+        </div>
+
+        <!-- 06. Tilbage til projekterne. -->
+        <a class="profile-cta" href="index.html#arbejde">
+          <h2>Se min faglighed i praksis.</h2>
+          <span class="profile-cta-label">Se mine cases <span aria-hidden="true">↗</span></span>
+        </a>
       </div>
 
       <!-- Samme kontaktsektion og footer som på forsiden -->
-
-      <section class="case-next-section site-width">
-        <a class="case-next" href="index.html#testimonials">
-          <h2>Dygtige mennesker anbefaler mig</h2>
-
-          <span class="case-button"> Wauv se <span>↗</span> </span>
-        </a>
-      </section>
-
-      <!-- Samme kontaktsektion og footer som på forsiden -->
       <section
-        aria-labelledby="contact-heading"
-        class="contact-section"
         id="kontakt"
+        class="contact-section"
+        aria-labelledby="contact-heading"
       >
         <div class="site-width contact-cta-layout">
           <div class="contact-copy">
@@ -126,13 +299,13 @@
           <div class="contact-cta-links">
             <a
               href="https://www.linkedin.com/in/gustav-h%C3%B8eg-andersen"
-              rel="noopener noreferrer"
               target="_blank"
+              rel="noopener noreferrer"
             >
-              Skriv til mig på LinkedIn <span>↗</span>
+              Skriv til mig på LinkedIn <span aria-hidden="true">↗</span>
             </a>
             <a href="mailto:gustavhooeg@gmail.com">
-              Skriv til mig på mail <span>↗</span>
+              Skriv til mig på mail <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
@@ -140,9 +313,9 @@
           <span>Aarhus, Danmark</span>
           <span>gustavhooeg@gmail.com</span>
           <span>+45 29 82 39 02</span>
-          <span class="copyright">
-            © <span class="year">2026</span> Gustav Høeg Andersen
-          </span>
+          <span class="copyright"
+            >© <span class="year">2026</span> Gustav Høeg Andersen</span
+          >
         </footer>
       </section>
     </main>
