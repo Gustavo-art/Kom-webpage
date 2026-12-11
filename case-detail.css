@@ -83,7 +83,7 @@
     display: grid;
     grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
 gap: clamp(24px, 3vw, 48px);
-align-items: center;
+align-items: start;
     padding-top: clamp(80px, 8vw, 120px);
   }
 
