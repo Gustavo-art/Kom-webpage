@@ -1148,3 +1148,10 @@ grid-template-areas:
 @media (max-width: 360px) {
   :root { --case-card-padding-inline: 24px; --case-card-padding-block: 44px; }
 }
+
+/* Mobil: ekstra luft fra citatkort til resultatoverskriften. */
+@media (max-width: 850px) {
+  .case-detail-media:has(> .voices-card) + .case-detail-kpi-placement {
+    padding-top: 24px;
+  }
+}
