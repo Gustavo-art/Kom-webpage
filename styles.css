@@ -13,19 +13,11 @@
 --sans: 'Satoshi', Arial, sans-serif;
 --serif: 'Satoshi', Arial, sans-serif;
   --site-width: 1420px;
-  /* Fælles spacing-system for kort og indhold. */
-  --space-1: 8px;
-  --space-2: 16px;
-  --space-3: 24px;
-  --space-4: 32px;
-  --card-gap: var(--space-2);
-  --card-padding: 48px;
-  --card-radius: 18px;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 /* Fælles kortafstand på forsiden. */
-.home-page { --home-card-gap: var(--card-gap); }
+.home-page { --home-card-gap: 20px; }
 body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
 button, input, textarea { font: inherit; }
@@ -1309,32 +1301,23 @@ line-height: 1.2;
   }
 }
 
-
-/* Fælles kortsystem: bevar layout, farver og mobilnavigation. */
+/* Mobil: bevar den ekstra indvendige luft. Desktop bruger originalt kortdesign. */
 @media (max-width: 850px) {
-  :root { --card-gap: 16px; --card-padding: 32px; }
-  .home-page { --home-card-padding: var(--card-padding); }
-}
-.home-page .case-item,
-.home-page .voices-grid > .voices-card {
-  min-width: 0;
-  padding: var(--card-padding);
-  border-radius: var(--card-radius);
-}
-.home-page .case-content { row-gap: var(--space-2); }
-.home-page .voices-card figcaption { margin-top: var(--space-3); }
-@media (max-width: 850px) {
-  .home-page .case-list,
-  .home-page .voices-grid { grid-template-columns: minmax(0, 1fr); }
+  .home-page {
+    --home-card-gap: 16px;
+    --home-card-padding: 32px;
+  }
+  .home-page .case-item,
+  .home-page .voices-grid > .voices-card {
+    padding: calc(var(--home-card-padding) + 20px) var(--home-card-padding);
+    min-width: 0;
+  }
+  .home-page .case-content { row-gap: 16px; }
+  .home-page .voices-card figcaption { margin-top: 24px; }
+  .home-page .voices-grid > .voices-card { min-height: 220px; }
   .home-page .case-content > .case-name,
   .home-page .case-content > .case-button { margin-top: 0; }
 }
-
-/* Generøs, ensartet luft omkring indhold – samme system på alle sider. */
 @media (max-width: 360px) {
-  :root { --card-padding: 24px; }
-}
-.home-page .voices-grid > .voices-card { min-height: 260px; }
-@media (max-width: 850px) {
-  .home-page .voices-grid > .voices-card { min-height: 220px; }
+  .home-page { --home-card-padding: 24px; }
 }
