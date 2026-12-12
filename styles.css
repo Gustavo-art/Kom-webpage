@@ -1802,15 +1802,18 @@ line-height: 1.2;
 }
 
 
-/* Mobil: placer menulinks i nederste halvdel, uden at flytte headeren. */
+/* Mobil: centrer menulinks i skaermbilledet, uden at flytte headeren. */
 @media (max-width: 600px) {
   .site-header .main-nav {
     padding-top: 24px;
-    padding-bottom: calc(clamp(48px, 16vh, 150px) + env(safe-area-inset-bottom, 0px));
-    padding-bottom: calc(clamp(48px, 16dvh, 150px) + env(safe-area-inset-bottom, 0px));
+    /* Kompenser for den 72 px hoeje header. */
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
   }
   .site-header .main-nav > a:first-child {
     margin-top: auto;
+  }
+  .site-header .main-nav > a:last-child {
+    margin-bottom: auto;
   }
 }
 
