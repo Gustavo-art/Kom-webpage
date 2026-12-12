@@ -1321,3 +1321,41 @@ line-height: 1.2;
 @media (max-width: 360px) {
   .home-page { --home-card-padding: 24px; }
 }
+
+/* Forsidens casekort – kun mobil/tablet. Ens afstand til alle fire kanter. */
+@media (max-width: 850px) {
+  .home-page .case-item {
+    padding: var(--home-card-padding);
+  }
+}
+
+/* Den stablede mobilkomposition: optisk ens luft omkring overskriften. */
+@media (max-width: 700px) {
+  .home-page .case-content {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas: "photo" "name" "title" "button";
+    row-gap: 0;
+    align-items: start;
+  }
+  .home-page .case-content > .case-photo {
+    margin: 0;
+    justify-self: stretch;
+  }
+  .home-page .case-content > .case-name {
+    margin: 20px 0 0;
+    line-height: 1.2;
+  }
+  .home-page .case-content > .case-title {
+    /* Kompenser for den optiske luft i navn og overskrift. */
+    margin: 16px 0 0;
+    max-width: 100%;
+    min-width: 0;
+    align-self: start;
+    overflow-wrap: anywhere;
+  }
+  .home-page .case-content > .case-button {
+    margin: 20px 0 0;
+    align-self: start;
+  }
+}
