@@ -1,9 +1,16 @@
 /* Fuldskærmsnavigation på mobil – fælles for alle sider. */
 (() => {
-  const toggle = document.querySelector('.menu-toggle');
   const nav = document.getElementById('main-navigation');
-  const header = toggle?.closest('.site-header');
-  if (!toggle || !nav || !header) return;
+  const header = nav?.closest('.site-header');
+  if (!nav || !header) return;
+  let toggle = header.querySelector('.menu-toggle');
+  if (!toggle) {
+    toggle = document.createElement('button');
+    toggle.className = 'menu-toggle';
+    toggle.type = 'button';
+    toggle.setAttribute('aria-controls', nav.id);
+    nav.before(toggle);
+  }
 
   const mobile = window.matchMedia('(max-width: 850px)');
   const root = document.documentElement;
