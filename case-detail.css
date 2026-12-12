@@ -1505,3 +1505,14 @@ grid-template-areas:
     padding-bottom: var(--case-card-gap);
   }
 }
+
+/* Mobil: større brødtekst og lidt mere luft i næste-case-banneret. */
+@media (max-width: 600px) {
+  .case-detail-story .case-detail-story__text p,
+  .case-detail-highlights > .case-detail-highlight p {
+    font-size: 19px;
+  }
+  .case-next.case-next--panel {
+    min-height: 192px;
+  }
+}

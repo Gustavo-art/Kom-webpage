@@ -1800,3 +1800,49 @@ line-height: 1.2;
   .site-header .menu-toggle[aria-expanded="true"]::before { transform: rotate(45deg); }
   .site-header .menu-toggle[aria-expanded="true"]::after { transform: rotate(135deg); }
 }
+
+
+/* Mobil: placer menulinks i nederste halvdel, uden at flytte headeren. */
+@media (max-width: 600px) {
+  .site-header .main-nav {
+    padding-top: 24px;
+    padding-bottom: calc(clamp(48px, 16vh, 150px) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(clamp(48px, 16dvh, 150px) + env(safe-area-inset-bottom, 0px));
+  }
+  .site-header .main-nav > a:first-child {
+    margin-top: auto;
+  }
+}
+
+
+/* Mobil: kraftigere menutypografi og lys, fritstaaende caseoverskrift. */
+@media (max-width: 600px) {
+  .site-header .main-nav {
+    font-size: clamp(46px, 12vw, 72px);
+    line-height: 1.08;
+  }
+  .site-header .main-nav a,
+  .site-header .main-nav a:not(.nav-contact),
+  .site-header .main-nav a.nav-contact {
+    padding: 12px 0 !important;
+  }
+
+  /* Linjen ligger 24 px efter tagsene, i hele skaermbredden. */
+  .home-page .work-section {
+    background: var(--cream);
+    border-top: 1px solid var(--line);
+    margin-top: 24px;
+    padding-top: 24px;
+  }
+  .home-page .work-section .work-heading-row {
+    background: transparent;
+    border-radius: 0;
+    padding: 0 12px;
+    margin: 0 0 36px;
+  }
+  /* Beige kun bag kortene, med 12 px top og hidtidig bundafstand. */
+  .home-page .work-section .case-list::before {
+    content: "";
+    inset: -12px 0 -32px;
+  }
+}
