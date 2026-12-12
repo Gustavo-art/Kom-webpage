@@ -1377,7 +1377,7 @@ line-height: 1.2;
     width: calc(100% + 24px);
     margin-inline: -12px;
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
+    gap: var(--home-card-gap, 12px);
   }
 
   .home-page .work-section .case-item {
@@ -1565,5 +1565,54 @@ line-height: 1.2;
   }
   .home-page .brands-band .site-width {
     padding-top: 24px;
+  }
+}
+
+
+/* Mobilforside: billedet står frit; kun teksten får en beige kortflade. */
+@media (max-width: 600px) {
+  .home-page .work-section .case-content {
+    /* 12 px ydre margin + 20 px indvendig tekstpadding. */
+    grid-template-columns: 32px minmax(0, 1fr) 32px;
+  }
+  .home-page .work-section .case-content::before {
+    content: "";
+    grid-column: 1 / -1;
+    grid-row: 2 / 5;
+    align-self: stretch;
+    justify-self: stretch;
+    min-height: 0;
+    margin-inline: 12px;
+    background: #E9E4DF;
+    border-radius: 0 0 18px 18px;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .home-page .work-section .case-content > .case-name,
+  .home-page .work-section .case-content > .case-title,
+  .home-page .work-section .case-content > .case-button {
+    position: relative;
+    z-index: 1;
+  }
+  .home-page .work-section .case-content > .case-name {
+    margin-top: 20px;
+  }
+  .home-page .work-section .case-content > .case-button {
+    margin-bottom: 20px;
+  }
+  /* Behold luft, men fjern kun sektionslinjen over anbefalingerne. */
+  .home-page .voices-section {
+    border-top: 0;
+  }
+}
+
+/* Mobilforside: udfyld hulrummet bag billedets nederste rundinger. */
+@media (max-width: 600px) {
+  .home-page .work-section .case-content::before {
+    margin-top: -18px;
+  }
+  .home-page .work-section .case-content > .case-photo {
+    position: relative;
+    z-index: 1;
   }
 }
