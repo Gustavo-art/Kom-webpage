@@ -1057,6 +1057,7 @@ grid-template-areas:
     --case-card-padding-block: 52px;
     --case-card-gap: 16px;
     --case-mobile-section-title: 24px;
+    --case-mobile-kpi-min-height: 196px;
   }
   .case-detail-hero { padding-top: 48px; padding-bottom: 24px; }
   .case-detail-hero h1 { font-size: clamp(36px, 8.5vw, 46px); line-height: 1.1; }
@@ -1170,7 +1171,7 @@ grid-template-areas:
     --kpi-padding-block: calc(var(--case-card-padding-block) - 10px);
   }
   .case-detail-kpi .case-detail-kpi__item:not(.case-detail-kpi__item--meta) {
-    min-height: 196px;
+    min-height: var(--case-mobile-kpi-min-height);
   }
 }
 
@@ -1198,5 +1199,20 @@ grid-template-areas:
   .case-detail-highlight p,
   .case-detail-highlight__number {
     color: #F7F6F2;
+  }
+}
+
+/* Mobil: næste case matcher KPI-kortenes minimumshøjde og flugtlinjer.
+   Banneret må vokse, hvis overskrift og knap kræver mere plads. */
+@media (max-width: 850px) {
+  .case-next.case-next--panel {
+    min-height: var(--case-mobile-kpi-min-height);
+    padding-top: var(--case-card-padding-inline);
+    padding-bottom: 16px;
+    gap: 24px;
+    justify-content: space-between;
+  }
+  .case-next.case-next--panel .case-next__button {
+    margin-top: auto;
   }
 }
