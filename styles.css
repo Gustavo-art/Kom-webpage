@@ -19,7 +19,7 @@
   --space-3: 24px;
   --space-4: 32px;
   --card-gap: var(--space-2);
-  --card-padding: var(--space-4);
+  --card-padding: 48px;
   --card-radius: 18px;
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -1312,7 +1312,7 @@ line-height: 1.2;
 
 /* Fælles kortsystem: bevar layout, farver og mobilnavigation. */
 @media (max-width: 850px) {
-  :root { --card-gap: 12px; --card-padding: var(--space-3); }
+  :root { --card-gap: 16px; --card-padding: 32px; }
   .home-page { --home-card-padding: var(--card-padding); }
 }
 .home-page .case-item,
@@ -1328,4 +1328,13 @@ line-height: 1.2;
   .home-page .voices-grid { grid-template-columns: minmax(0, 1fr); }
   .home-page .case-content > .case-name,
   .home-page .case-content > .case-button { margin-top: 0; }
+}
+
+/* Generøs, ensartet luft omkring indhold – samme system på alle sider. */
+@media (max-width: 360px) {
+  :root { --card-padding: 24px; }
+}
+.home-page .voices-grid > .voices-card { min-height: 260px; }
+@media (max-width: 850px) {
+  .home-page .voices-grid > .voices-card { min-height: 220px; }
 }

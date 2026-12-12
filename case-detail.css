@@ -2,7 +2,7 @@
 
 /* Fælles vandret afstand i tekstkort på casesiderne. */
 :root {
-  --case-card-padding-inline: var(--card-padding, 32px);
+  --case-card-padding-inline: var(--card-padding, 48px);
   --case-card-gap: var(--card-gap, 16px);
 }
 
@@ -1161,4 +1161,41 @@ grid-template-areas:
     font-size: 17px;
     line-height: 1.5;
   }
+}
+
+/* Editorial kortsystem: minimumshøjder giver negativ plads, men tekst kan udvide kortet. */
+.case-detail-kpi .case-detail-kpi__item { border-radius: var(--card-radius, 18px); }
+@media (max-width: 1099px) {
+  .case-detail-highlights { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .case-detail-highlight { min-height: 200px; }
+  .case-detail-kpi .case-detail-kpi__item { min-height: 176px; }
+  .case-detail-kpi .case-detail-kpi__item--meta { min-height: 112px; }
+}
+@media (max-width: 850px) {
+  .case-detail-highlights { grid-template-columns: minmax(0, 1fr); }
+  .case-detail-highlight { min-height: 192px; }
+  .case-detail-media .voices-card,
+  .case-detail-media > .voices-card:only-child {
+    min-height: 260px;
+    justify-content: space-between;
+  }
+  .case-next.case-next--panel {
+    min-height: 220px;
+    justify-content: space-between;
+  }
+}
+@container (max-width: 650px) {
+  .case-detail-kpi .case-detail-kpi__item {
+    min-height: 176px;
+    justify-content: space-between;
+  }
+  .case-detail-kpi .case-detail-kpi__item--meta {
+    min-height: 112px;
+    justify-content: center;
+  }
+}
+@media (min-width: 1100px) {
+  .case-detail-kpi .case-detail-kpi__grid { min-height: 320px; }
+  .case-detail-kpi .case-detail-kpi__item { border-radius: 0; }
+  .case-detail-media > .voices-card:only-child { min-height: 280px; }
 }
