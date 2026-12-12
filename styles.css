@@ -1359,3 +1359,12 @@ line-height: 1.2;
     align-self: start;
   }
 }
+
+/* Mobiltelefoner: samme 12 px rytme langs kanten og mellem kort. */
+@media (max-width: 600px) {
+  .site-width { width: calc(100% - 24px); }
+  .main-nav { padding-inline: 12px; }
+  .home-page { --home-card-gap: 12px; }
+  .expertise-cards { gap: 12px; }
+  .home-page .brands-band .site-width { padding-block: var(--home-card-gap); }
+}

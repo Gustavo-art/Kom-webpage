@@ -1216,3 +1216,8 @@ grid-template-areas:
     margin-top: auto;
   }
 }
+
+/* Mobiltelefoner: ens afstand mellem proces-, medie-, KPI- og CTA-kort. */
+@media (max-width: 600px) {
+  :root { --case-card-gap: 12px; }
+}
