@@ -1119,11 +1119,9 @@ grid-template-areas:
     justify-content: center; align-items: flex-start; gap: 8px;
   }
   .case-detail-kpi .case-detail-kpi__value,
-  .case-detail-kpi .case-detail-kpi__item--primary .case-detail-kpi__value {
-    font-size: clamp(26px, 8.5cqi, 32px); line-height: 1.12; margin: 0;
-  }
+  .case-detail-kpi .case-detail-kpi__item--primary .case-detail-kpi__value,
   .case-detail-kpi .case-detail-kpi__item--secondary .case-detail-kpi__value {
-    font-size: clamp(26px, 8cqi, 32px);
+    font-size: clamp(26px, 8.5cqi, 32px); line-height: 1.12; margin: 0;
   }
   .case-detail-kpi .case-detail-kpi__label { font-size: 17px; line-height: 1.45; margin: 0; }
   .case-detail-media .voices-card,
@@ -1140,7 +1138,7 @@ grid-template-areas:
     padding: var(--case-card-padding-block) var(--case-card-padding-inline);
   }
   .case-next.case-next--panel {
-    flex-direction: column; align-items: stretch; justify-content: center; gap: 24px;
+    flex-direction: column; align-items: stretch; justify-content: center; gap: 48px;
   }
   .case-next.case-next--panel h2 { flex: 0 1 auto; font-size: clamp(28px, 7vw, 36px); line-height: 1.12; }
   .case-next.case-next--panel .case-next__button { width: 100%; }
@@ -1153,5 +1151,38 @@ grid-template-areas:
 @media (max-width: 850px) {
   .case-detail-media:has(> .voices-card) + .case-detail-kpi-placement {
     padding-top: 24px;
+  }
+}
+
+/* Mobil: CTA-knap ved nederste indvendige kant og lidt lavere resultatkort. */
+@media (max-width: 850px) {
+  .case-next.case-next--panel {
+    min-height: 280px;
+    justify-content: space-between;
+    padding-bottom: var(--case-card-padding-inline);
+    gap: 48px;
+  }
+  .case-next.case-next--panel .case-next__button {
+    margin-top: auto;
+  }
+  .case-detail-story .case-detail-kpi,
+  .case-detail-kpi-placement > .case-detail-kpi {
+    --kpi-padding-block: calc(var(--case-card-padding-block) - 10px);
+  }
+  .case-detail-kpi .case-detail-kpi__item:not(.case-detail-kpi__item--meta) {
+    min-height: 196px;
+  }
+}
+
+/* Mobil: resultatkort i samme næsten sorte palette som desktopbanneret.
+   Den åbne resultatoverskrift beholder sin mørke tekst på sidens lyse baggrund. */
+@media (max-width: 850px) {
+  .case-detail-kpi .case-detail-kpi__item:not(.case-detail-kpi__item--meta) {
+    background: #171717;
+    color: #F7F6F2;
+  }
+  .case-detail-kpi .case-detail-kpi__item:not(.case-detail-kpi__item--meta) .case-detail-kpi__value,
+  .case-detail-kpi .case-detail-kpi__item:not(.case-detail-kpi__item--meta) .case-detail-kpi__label {
+    color: #F7F6F2;
   }
 }
