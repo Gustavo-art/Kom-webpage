@@ -940,46 +940,67 @@ line-height: 1.2;
   .menu-toggle span:nth-child(2) { transform: rotate(90deg); }
   .menu-toggle[aria-expanded="true"] span:first-child { transform: rotate(45deg); }
   .menu-toggle[aria-expanded="true"] span:nth-child(2) { transform: rotate(135deg); }
-  /* Kompakt dropdown: følger menuens indhold, ikke hele skærmbredden. */
+  /* Fuldskærmsmenu – samme baggrund og typografi som resten af sitet. */
+  html.mobile-menu-open,
+  html.mobile-menu-open body { overflow: hidden; overscroll-behavior: none; }
+  html.mobile-menu-open body { padding-top: 73px; }
+  .site-header:has(.main-nav.is-open),
+  .site-header:has(.menu-toggle[aria-expanded="true"]) {
+    position: fixed;
+    inset: 0 0 auto;
+    background: var(--cream);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-bottom-color: transparent;
+  }
   .main-nav {
     display: none;
     position: absolute;
-    top: calc(100% + 8px);
-    left: auto;
-    right: max(22px, calc((100% - var(--site-width)) / 2));
-    width: max-content;
-    max-width: calc(100% - 44px);
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: none;
+    height: calc(100vh - 72px);
+    height: calc(100dvh - 72px);
     flex-direction: column;
     align-items: stretch;
-    gap: 4px;
-    padding: 20px 30px;
+    justify-content: flex-start;
+    gap: 0;
+    padding: clamp(24px, 6vh, 64px) 22px max(24px, env(safe-area-inset-bottom));
     background: var(--cream);
-    color: #000000;
+    color: var(--ink);
     border: 0;
-    border-radius: 18px;
-    box-shadow: 0 8px 24px #0000000a;
-    font-size: clamp(30px, 8vw, 40px);
-    line-height: 1.2;
+    border-radius: 0;
+    box-shadow: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    font-size: clamp(38px, 10vw, 64px);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -.055em;
   }
   .main-nav.is-open,
   .menu-toggle[aria-expanded="true"] + .main-nav { display: flex; }
-  .main-nav a {
-    padding: 9px 0 !important;
-    color: #000000;
+  .main-nav a,
+  .main-nav a:not(.nav-contact),
+  .main-nav a.nav-contact {
+    display: block;
+    flex-shrink: 0;
+    padding: 18px 0 !important;
+    color: var(--ink);
+    background: transparent;
+    border-radius: 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
     overflow-wrap: anywhere;
   }
-  .main-nav a:not(:last-child) {
-    border-bottom: 1px solid #000000;
-  }
-  .main-nav a.nav-contact { text-align: center; }
-  /* Ingen animeret understregning på touch-layout; fokusmarkering bevares. */
+  .main-nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
   .main-nav a:not(.nav-contact)::after { display: none; transition: none; }
+  .main-nav a:focus-visible { outline-offset: -3px; }
 }
 @media (max-width: 600px) {
-  .main-nav {
-    right: 18px;
-    max-width: calc(100% - 36px);
-  }
+  .main-nav { padding-inline: 18px; }
 }
 
 /* Forsiden: samme flugtlinjer og en fælles rytme mellem sektionerne. */
