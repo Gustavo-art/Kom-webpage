@@ -1437,3 +1437,133 @@ line-height: 1.2;
     text-decoration: underline;
   }
 }
+
+
+/* Forside på telefoner: editorial tekst og anbefalinger uden kort. */
+@media (max-width: 600px) {
+  .home-page {
+    --home-editorial-inset: 24px;
+  }
+  /* Fristående tekst får 24 px fra skærmkanten. Billeder og øvrige kort
+     beholder deres hidtidige flugtlinjer. */
+  .home-page .hero h1,
+  .home-page .hero-intro,
+  .home-page .expertise-copy,
+  .home-page .work-heading-row,
+  .home-page .work-section .expertise-skills {
+    padding-inline: calc(var(--home-editorial-inset) - 12px);
+  }
+  .home-page .work-section .case-content {
+    grid-template-columns: var(--home-editorial-inset) minmax(0, 1fr) var(--home-editorial-inset);
+  }
+  /* Kortere overgang fra sidste caselink til anbefalingerne. */
+  .home-page .voices-section {
+    padding-top: 32px;
+    padding-bottom: 20px;
+  }
+  .home-page .voices-section > .site-width {
+    width: calc(100% - 2 * var(--home-editorial-inset));
+  }
+  .home-page .voices-grid {
+    gap: 24px;
+  }
+  .home-page .voices-grid > .voices-card {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    justify-content: flex-start;
+  }
+  .home-page .voices-grid > .voices-card + .voices-card {
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+  }
+  .home-page .voices-card blockquote,
+  .home-page .voices-placeholder {
+    font-size: clamp(24px, 5vw, 26px);
+    font-weight: 500;
+    line-height: 1.36;
+  }
+  .home-page .voices-card figcaption,
+  .home-page .voices-caption {
+    margin: 20px 0 0;
+    font-size: 15px;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+}
+
+/* Mobilforside: kantnære projektbilleder, sektionslinje og transparent logogrid. */
+@media (max-width: 600px) {
+  /* 12 px fra skærmkanten; tekstens eksisterende 24 px flugtlinje bevares. */
+  .home-page .work-section .case-content > .case-photo {
+    width: calc(100% - 24px);
+    margin-inline: 12px;
+  }
+  /* Samme 24 px rytme på begge sider af skillelinjen. */
+  .home-page .voices-section {
+    padding-top: 24px;
+  }
+  .home-page .voices-section > .site-width {
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+  }
+  /* Behold grid, padding, dimensioner og usynlige kanter. */
+  .home-page .brands-band .brands-list {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+  }
+  .home-page .brands-band .brands-list > span {
+    background: transparent;
+    border-color: transparent;
+  }
+  .home-page .brands-band .brands-list > span::after {
+    background: transparent;
+  }
+}
+
+
+/* Mobilforside: gennemgående kant-til-kant-skillelinjer og afrundede casebilleder. */
+@media (max-width: 600px) {
+  .home-page .work-section .case-content > .case-photo {
+    border-radius: 18px;
+    overflow: hidden;
+  }
+  /* Flyt sektionslinjen fra den indrykkede wrapper til selve sektionen. */
+  .home-page .voices-section {
+    margin-top: 24px;
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+  .home-page .voices-section > .site-width {
+    border-top: 0;
+    padding-top: 0;
+  }
+  /* Linjerne mellem citaterne går også til skærmkanten. */
+  .home-page .voices-grid > .voices-card + .voices-card {
+    position: relative;
+    border-top: 0;
+    padding-top: 25px;
+  }
+  .home-page .voices-grid > .voices-card + .voices-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    inset-inline: calc(-1 * var(--home-editorial-inset));
+    height: 1px;
+    background: var(--line);
+    pointer-events: none;
+  }
+  /* Logogridets usynlige boks og indre layout bevares. */
+  .home-page .brands-band {
+    border-top: 1px solid var(--line);
+  }
+  .home-page .brands-band .site-width {
+    padding-top: 24px;
+  }
+}
