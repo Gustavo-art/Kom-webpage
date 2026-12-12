@@ -2,13 +2,11 @@
 
 /* Fælles vandret afstand i tekstkort på casesiderne. */
 :root {
-  --case-card-padding-inline: 40px;
-  --case-card-gap: 16px;
+  --case-card-padding-inline: var(--card-padding, 32px);
+  --case-card-gap: var(--card-gap, 16px);
 }
 
-@media (max-width: 750px) {
-  :root { --case-card-padding-inline: 24px; }
-}
+
 
 .case-detail-hero {
   padding-top: clamp(70px, 8vw, 115px);
@@ -323,7 +321,7 @@ align-items: start;
   cursor: pointer;
 }
 
-/* Overskrift på én linje */
+/* Overskriften må ombrydes efter tilgængelig plads. */
 .case-next.case-next--panel h2 {
   margin: 0;
   max-width: none;
@@ -334,7 +332,7 @@ align-items: start;
   letter-spacing: -0.05em;
   color: #171717;
 
-  white-space: nowrap;
+  white-space: normal;
 }
 
 /* Beige knap */
@@ -619,7 +617,8 @@ align-items: start;
   font-weight: 650;
   line-height: 1.05;
   letter-spacing: -0.055em;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 /* Fremhæv brandsøgninger uden at ændre de sekundære måltal. */
@@ -1013,5 +1012,153 @@ grid-template-areas:
 @media (min-width: 1100px) {
   .case-detail-intro-layout--top {
     align-items: start;
+  }
+}
+
+/* Kortsystem og responsiv finpudsning – fælles for alle cases.
+   Bevar farver og desktopkomposition; lad indhold bestemme højden. */
+.case-detail-intro-layout,
+.case-detail-story__text,
+.case-detail-hero,
+.case-detail-kpi-placement,
+.case-detail-media > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.case-detail-hero h1,
+.case-detail-story__text h2,
+.case-detail-story__text p,
+.case-detail-highlight h3,
+.case-detail-highlight p,
+.case-detail-media .voices-card {
+  overflow-wrap: break-word;
+}
+.case-detail-highlight,
+.case-detail-media .voices-card,
+.case-detail-media > .voices-card:only-child,
+.case-detail-placeholder {
+  padding: var(--case-card-padding-inline);
+  border-radius: var(--card-radius, 18px);
+}
+.case-detail-highlight h3 { margin-bottom: var(--space-2, 16px); }
+.case-detail-highlight__number { margin-bottom: var(--space-1, 8px); }
+.case-detail-media > .voices-card:only-child { gap: var(--space-3, 24px); }
+.case-detail-story .case-detail-kpi,
+.case-detail-kpi-placement > .case-detail-kpi {
+  --kpi-padding-block: var(--case-card-padding-inline);
+}
+.case-detail-kpi .case-detail-kpi__primary-content,
+.case-detail-kpi .case-detail-kpi__item--secondary { gap: var(--space-1, 8px); }
+.case-detail-kpi .case-detail-kpi__value,
+.case-detail-kpi .case-detail-kpi__item--primary .case-detail-kpi__value {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+/* Overskrift og knap må aldrig skubbe uden for det blå banner. */
+.case-next.case-next--panel {
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  min-height: 260px;
+  padding: var(--case-card-padding-inline);
+  gap: var(--space-4, 32px);
+}
+.case-next.case-next--panel h2 {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: none;
+  white-space: normal;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+.case-next.case-next--panel .case-next__button {
+  min-width: 0;
+  max-width: 100%;
+  width: 230px;
+  min-height: 54px;
+  height: auto;
+  padding: 16px 20px;
+  white-space: normal;
+}
+@media (min-width: 1100px) {
+  .case-detail-highlights {
+    padding: var(--case-card-padding-inline);
+    row-gap: var(--space-4, 32px);
+  }
+  .case-detail-highlights .case-detail-highlight { padding: 0; border-radius: 0; }
+  .case-detail-kpi .case-detail-kpi__grid {
+    height: auto;
+    min-height: 260px;
+    grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr);
+    overflow: visible;
+  }
+  .case-detail-kpi .case-detail-kpi__item.case-detail-kpi__item--meta {
+    padding: var(--case-card-padding-inline) var(--case-card-padding-inline) 0;
+  }
+  .case-detail-kpi .case-detail-kpi__item.case-detail-kpi__item--primary {
+    padding: var(--space-2, 16px) var(--case-card-padding-inline) var(--case-card-padding-inline);
+  }
+  .case-detail-kpi .case-detail-kpi__item--secondary {
+    padding: var(--case-card-padding-inline);
+    border-top: 0;
+  }
+  .case-detail-kpi .case-detail-kpi__item--secondary:nth-of-type(4) {
+    border-top: 1px solid rgba(255,255,255,.35);
+  }
+}
+@media (max-width: 850px) {
+  .case-detail-hero { padding-top: 48px; padding-bottom: 24px; }
+  .case-detail-hero h1 {
+    font-size: clamp(36px, 8.5vw, 46px);
+    line-height: 1.1;
+  }
+  .case-detail-story__text { width: 100%; }
+  .case-detail-story__text h2 { margin-bottom: var(--space-2, 16px); }
+  .case-detail-highlights { margin-top: var(--space-4, 32px); }
+  .case-detail-highlights,
+  .case-detail-media { grid-template-columns: minmax(0, 1fr); }
+  .case-detail-process-title { margin: 0 0 4px; }
+  .case-detail-media .voices-card,
+  .case-detail-media > .voices-card:only-child {
+    aspect-ratio: auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3, 24px);
+  }
+  .case-detail-media .voices-card figcaption { align-self: flex-start; }
+  .case-next.case-next--panel {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    gap: var(--space-3, 24px);
+  }
+  .case-next.case-next--panel h2 {
+    flex: 0 1 auto;
+    font-size: clamp(28px, 7vw, 36px);
+    line-height: 1.12;
+  }
+  .case-next.case-next--panel .case-next__button { width: 100%; }
+}
+@container (max-width: 650px) {
+  .case-detail-kpi .case-detail-kpi__item { justify-content: flex-start; }
+  .case-detail-kpi .case-detail-kpi__meta-text {
+    font-size: clamp(24px, 7cqi, 30px);
+    line-height: 1.15;
+  }
+  .case-detail-kpi .case-detail-kpi__item--primary .case-detail-kpi__value {
+    font-size: clamp(30px, 8.5cqi, 38px);
+    line-height: 1.1;
+  }
+  .case-detail-kpi .case-detail-kpi__item--secondary .case-detail-kpi__value {
+    font-size: clamp(26px, 7.5cqi, 32px);
+    line-height: 1.12;
+  }
+  .case-detail-kpi .case-detail-kpi__label {
+    font-size: 17px;
+    line-height: 1.5;
   }
 }
