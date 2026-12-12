@@ -1186,3 +1186,17 @@ grid-template-areas:
     color: #F7F6F2;
   }
 }
+
+/* Mobil: proceskort i koksgrå med lys tekst.
+   Den fritstående procesoverskrift og desktoplayoutet bevares. */
+@media (max-width: 850px) {
+  .case-detail-highlight {
+    background: #454545;
+    color: #F7F6F2;
+  }
+  .case-detail-highlight h3,
+  .case-detail-highlight p,
+  .case-detail-highlight__number {
+    color: #F7F6F2;
+  }
+}
