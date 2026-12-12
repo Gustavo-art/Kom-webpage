@@ -1368,3 +1368,72 @@ line-height: 1.2;
   .expertise-cards { gap: 12px; }
   .home-page .brands-band .site-width { padding-block: var(--home-card-gap); }
 }
+
+/* Forside – editorial case-feed på telefoner.
+   Bevarer 12 px sidemargin på tekst og resten af siden.
+   Kun casebillederne går helt til skærmkanten. */
+@media (max-width: 600px) {
+  .home-page .work-section .case-list {
+    width: calc(100% + 24px);
+    margin-inline: -12px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .home-page .work-section .case-item {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .home-page .work-section .case-item:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .home-page .work-section .case-content {
+    grid-template-columns: 12px minmax(0, 1fr) 12px;
+    grid-template-areas:
+      "photo photo photo"
+      ". name ."
+      ". title ."
+      ". button .";
+    grid-template-rows: auto auto auto auto;
+    gap: 0;
+  }
+
+  .home-page .work-section .case-content > .case-photo {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 0;
+    margin: 0;
+  }
+
+  .home-page .work-section .case-content > .case-name {
+    margin: 16px 0 0;
+  }
+
+  .home-page .work-section .case-content > .case-title {
+    margin: 12px 0 0;
+    overflow-wrap: break-word;
+  }
+
+  /* Hele casen er stadig ét klikbart link. */
+  .home-page .work-section .case-content > .case-button {
+    margin: 16px 0 0;
+    padding: 0;
+    min-height: 44px;
+    gap: 12px;
+    background: transparent;
+    border-radius: 0;
+    color: var(--ink);
+    font-weight: 650;
+    align-self: start;
+  }
+
+  .home-page .work-section .case-item:hover .case-button {
+    background: transparent;
+    text-decoration: underline;
+  }
+}
