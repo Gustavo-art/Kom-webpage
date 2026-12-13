@@ -100,7 +100,7 @@ h1 em, h2 em { font-family: var(--serif); font-weight: 400; letter-spacing: -.05
     line-height: 1.4;
     letter-spacing: -.025em;
     color: #000000;
-    margin: 42px 0 54px;
+    margin: 32px 0 36px;
 }
 
 .hero-actions {
@@ -486,6 +486,13 @@ line-height: 1.2;
   font-weight: 600;
   letter-spacing: -0.035em;
   line-height: 1.36;
+
+@media (min-width: 1151px) {
+  font-size: clamp(18px, 1.7vw, 25px);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -.025em;
+}
 }
 
 /* Afsender */
@@ -663,7 +670,7 @@ line-height: 1.2;
 
 
 .expertise-intro h2 {
-  margin: 0px 0 25px;
+  margin: 0px 0 30px;
   font-size: clamp(48px, 5.5vw, 86px);
   line-height: 1.02;
   letter-spacing: -.055em;
@@ -1163,7 +1170,7 @@ line-height: 1.2;
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   text-align: center;
-  padding-block: clamp(60px, 7vw, 100px) 65px;
+  padding-block: clamp(40px, 4vw, 100px) 65px;
   gap: 0;
 }
 .home-page .hero-copy {
@@ -1178,7 +1185,7 @@ line-height: 1.2;
   text-wrap: balance;
 }
 .home-page .hero-intro {
-  max-width: 820px;
+  max-width: 660px;
   margin-inline: auto;
   text-wrap: pretty;
 }
@@ -1739,7 +1746,7 @@ line-height: 1.2;
 /* Desktopforside: samme afstand fra sektionsoverskrift til kort som ved citaterne. */
 @media (min-width: 851px) {
   .home-page .work-heading-row {
-    padding-bottom: 35px;
+    padding-bottom: 43px;
   }
 }
 
@@ -1847,5 +1854,183 @@ line-height: 1.2;
   .home-page .work-section .case-list::before {
     content: "";
     inset: -12px 0 -32px;
+  }
+}
+
+/* Mobil: større kontaktlinks i den fælles footer. */
+@media (max-width: 600px) {
+  .contact-section .contact-cta-links a,
+  .home-page .contact-cta-links a {
+    font-size: clamp(24px, 6vw, 28px);
+    gap: 12px;
+  }
+  .contact-section .contact-cta-links a > span[aria-hidden="true"] {
+    flex: 0 0 auto;
+  }
+}
+
+
+/* Forside – desktopforsøg med mere negativ plads.
+   Op til 76 px ekstra i hver side; gradvis indfasning på laptops. */
+@media (min-width: 851px) {
+  .home-page {
+    --home-extra-inset: clamp(0px, calc((100vw - 850px) * 0.129), 76px);
+    --home-extra-section-space: 32px;
+  }
+  .home-page .site-width {
+    width: calc(min(100% - 112px, var(--site-width)) - 2 * var(--home-extra-inset));
+  }
+  .home-page .hero {
+    padding-bottom: calc(65px + var(--home-extra-section-space));
+  }
+  .home-page .expertise-section > .site-width:has(> .expertise-skills) {
+    padding-bottom: calc(50px + var(--home-extra-section-space));
+  }
+  .home-page .voices-section {
+    padding-top: calc(55px + var(--home-extra-section-space));
+  }
+}
+@media (min-width: 851px) and (max-width: 1150px) {
+  .home-page .site-width {
+    width: calc(min(100% - 70px, var(--site-width)) - 2 * var(--home-extra-inset));
+  }
+}
+
+
+/* Forside: redaktionelt projektgrid uden synlige kort. */
+.home-page .work-section .case-content > .case-teaser {
+  display: none;
+}
+@media (min-width: 851px) {
+  .home-page .work-section .case-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(32px, 4vw, 64px) clamp(20px, 2.5vw, 36px);
+    border: 0;
+    align-items: start;
+  }
+  .home-page .work-section .case-item {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+  }
+  .home-page .work-section .case-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas: "photo" "name" "title" "teaser";
+    gap: 8px;
+    align-items: start;
+  }
+  .home-page .work-section .case-content > .case-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    height: auto;
+    max-height: 260px;
+    border-radius: 18px;
+    margin: 0 0 8px;
+  }
+  .home-page .work-section .case-content > .case-name {
+    font-size: 16px;
+    line-height: 1.3;
+    margin: 0;
+  }
+  .home-page .work-section .case-content > .case-title {
+    font-family: var(--font);
+    font-size: clamp(24px, 2.4vw, 38px);
+    font-weight: 750;
+    line-height: 1.13;
+    letter-spacing: -.045em;
+    max-width: none;
+    margin: 0;
+  }
+  .home-page .work-section .case-content > .case-teaser {
+    display: block;
+    grid-area: teaser;
+    font-size: clamp(17px, 1.4vw, 21px);
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--ink);
+    margin: 0;
+  }
+  .home-page .work-section .case-content > .case-button {
+    display: none;
+  }
+  @media (hover: hover) {
+    .home-page .work-section .case-item:hover .case-title {
+      text-decoration: underline;
+      text-underline-offset: .15em;
+      text-decoration-thickness: .045em;
+    }
+  }
+  .home-page .work-section .case-item:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 6px;
+  }
+}
+
+
+/* Forside: fire redaktionelle projektkolonner på brede desktops. */
+@media (min-width: 1151px) {
+  .home-page .work-section .case-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(16px, 1.65vw, 24px);
+    align-items: start;
+  }
+  .home-page .work-section .case-content {
+    gap: 6px;
+  }
+  .home-page .work-section .case-content > .case-photo {
+    aspect-ratio: 3 / 2;
+    max-height: none;
+    margin-bottom: 6px;
+  }
+  .home-page .work-section .case-content > .case-name {
+    font-size: 17px;
+  }
+  .home-page .work-section .case-content > .case-title {
+    font-size: clamp(23px, 1.8vw, 28px);
+    line-height: 1.16;
+    letter-spacing: -.035em;
+    overflow-wrap: anywhere;
+  }
+  .home-page .work-section .case-content > .case-teaser {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+}
+
+
+/* Forside: fritstående logogrid og mere luft i case-typografien.
+   Kun desktop; eksisterende grid, typografi og mobilregler bevares. */
+@media (min-width: 851px) {
+  .home-page .brands-band > .site-width {
+  padding-block: clamp(40px, 3.5vw, 48px);
+}
+  .home-page .brands-band .brands-list {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+  }
+  .home-page .brands-band .brands-list > span {
+    background: transparent;
+    border-color: transparent;
+  }
+  .home-page .brands-band .brands-list > span::after {
+    background: transparent;
+  }
+  .home-page .work-section .case-content {
+    row-gap: 9px;
+  }
+  .home-page .work-section .case-content > .case-photo {
+    margin-bottom: 9px;
+  }
+  .home-page .work-section .case-content > .case-teaser {
+    color: #161918;
   }
 }
