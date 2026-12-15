@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f6f2" />
+    <meta
+      name="description"
+      content="Hvem Gustav Høeg Andersen er, samt hvilke ydelser, han tilbyder"
+    />
+    <title>Om mig</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="om-mig.css" />
+    <link rel="stylesheet" href="case-detail.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Gå til indhold</a>
+    <header class="site-header">
+      <div class="site-width header-inner">
+        <a aria-label="Gå til forsiden" class="brand" href="index.html"
+          ><span class="brand-name">Gustav Høeg Andersen</span></a
+        >
+        <button
+          aria-controls="main-navigation"
+          aria-expanded="false"
+          aria-label="Åbn menu"
+          class="menu-toggle"
+          type="button"
+        >
+          <span></span><span></span>
+        </button>
+        <nav aria-label="Hovednavigation" class="main-nav" id="main-navigation">
+          <a href="index.html#arbejde">Cases</a>
+          <a aria-current="page" href="om-mig.html">Om</a>
+          <a href="#kontakt">Kontakt</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <!-- Om mig: stor, venstrestillet intro og to billedpladsholdere -->
+
+      <section class="about-intro site-width" aria-labelledby="about-heading">
+        <!-- Venstre side: overskrift og tekst -->
+        <div class="about-intro__copy">
+          <h1 id="about-heading" class="about-intro__heading">
+            Alt du skal vide om mig
+          </h1>
+
+          <div class="about-story">
+            <div class="about-story__lead">
+              <p>
+                Du skal vælge mig, hvis du vil have: <br />
+                • Succesfulde kampagner <br />
+                • Bedre ROI, ROAS & ER <br />
+                • Værdi fra day one. <br />
+                <br />
+                Ganske enkelt. Så er jeg noget for dig.
+                <br />
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Højre side: stort billede -->
+        <div class="about-images">
+          <div
+            class="about-image"
+            role="img"
+            aria-label="Portræt af Gustav"
+            style="
+              background-image: url(&quot;assets/gustav-portrait-2.jpg&quot;);
+            "
+          ></div>
+        </div>
+      </section>
+
+      <div class="about-columns about-story site-width">
+        <section class="about-story__section">
+          <h2>Uddannelse & Kurser</h2>
+          <p>
+            Cand.mag i Æstetik og Kultur, Aarhus Universitet 2023
+            <br />Brand Building, The Kitchen (iværksætterhus), Aarhus
+            Universitet 2021<br />
+            Projektledelse, Aarhus Erhvervsakademi 2023<br />
+            Mikroøkonomi, online kursus, University of Pennsylvania 2025<br />
+            Marketing Foundation, online kursus, University of Pennsylvania
+            2026<br />
+            Digital Koordinator, KPI Communications 2026
+          </p>
+        </section>
+
+        <section class="about-story__section">
+          <h2>Q&A</h2>
+          <p class="about-courses">
+            Hvor kommer du fra? <br />
+            Oprindeligt fra Sydsjælland. Bosat i Aarhus siden 2017. <br />
+            Hvad laver du så ellers?<br />
+            Jeg træner om morgenen. Om aftenen spiller jeg jazzguitar. Så er jeg
+            vild med hikes i naturen. Og om sommeren finder du mig under solen
+            på festivaler.
+          </p>
+        </section>
+      </div>
+
+      <!-- Samme kontaktsektion og footer som på forsiden -->
+
+      <section class="case-next-section site-width">
+        <a class="case-next" href="index.html#testimonials">
+          <h2>Dygtige mennesker anbefaler mig</h2>
+
+          <span class="case-button"> Wauv se <span>↗</span> </span>
+        </a>
+      </section>
+
+      <!-- Samme kontaktsektion og footer som på forsiden -->
+      <section
+        aria-labelledby="contact-heading"
+        class="contact-section"
+        id="kontakt"
+      >
+        <div class="site-width contact-cta-layout">
+          <div class="contact-copy">
+            <h2 id="contact-heading">Mangler du mig?<br />Bare skriv..</h2>
+          </div>
+          <div class="contact-cta-links">
+            <a
+              href="https://www.linkedin.com/in/gustav-h%C3%B8eg-andersen"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              Skriv til mig på LinkedIn <span>↗</span>
+            </a>
+            <a href="mailto:gustavhooeg@gmail.com">
+              Skriv til mig på mail <span>↗</span>
+            </a>
+          </div>
+        </div>
+        <footer class="site-footer site-width">
+          <span>Aarhus, Danmark</span>
+          <span>gustavhooeg@gmail.com</span>
+          <span>+45 29 82 39 02</span>
+          <span class="copyright">
+            © <span class="year">2026</span> Gustav Høeg Andersen
+          </span>
+        </footer>
+      </section>
+    </main>
+  </body>
+</html>
