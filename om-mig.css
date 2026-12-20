@@ -293,7 +293,8 @@ isolation: isolate;
 }
 @media (max-width: 600px) {
   .profile-page .profile-article {
-    --profile-section-gap: 40px;
+    --profile-section-gap: clamp(48px, 11vw, 72px);
+    --profile-inset: 12px;
     padding-bottom: 24px;
   }
   /* Samme hero som på forsiden. Mærkatet optager ingen plads i tekstfeltet. */
@@ -341,9 +342,24 @@ isolation: isolate;
     height: calc(100% + 40px);
     aspect-ratio: auto;
   }
-  /* Samme afstand om portrættet. */
-  .profile-page .profile-story { gap: 24px; }
-  .profile-page .profile-text-column { gap: 24px; }
+  /* Artikelkanten er 12px fra skærmen. Kun teksten rykkes 12px længere ind. */
+  .profile-page .profile-story {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 0;
+    gap: clamp(24px, 5vw, 36px);
+  }
+  .profile-page .profile-text-column {
+    min-width: 0;
+    padding-inline: var(--profile-inset);
+    gap: 24px;
+  }
+  .profile-page .profile-copy h2::before {
+    inset-inline: calc(-1 * var(--profile-inset));
+    border-radius: 22px;
+  }
+  .profile-page .profile-image--portrait {
+    max-width: none;
+  }
   .profile-page .profile-ending { padding-block: 40px 0; }
 
   /* Brødtekst fra Campaign-afsnittet. */
